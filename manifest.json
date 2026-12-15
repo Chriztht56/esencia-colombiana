@@ -1,0 +1,26 @@
+{
+  "name": "Esencia Colombiana - Joyería y Accesorios",
+  "short_name": "Esencia Col.",
+  "description": "Catálogo móvil de joyería y accesorios Esencia Colombiana. Pide fácil por WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F5",
+  "theme_color": "#B8863B",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%231F1A17'/%3E%3Crect x='36' y='36' width='440' height='440' rx='84' fill='none' stroke='%23C99A49' stroke-width='8' opacity='0.85'/%3E%3Cpath d='M256 84 L268 114 L298 126 L268 138 L256 168 L244 138 L214 126 L244 114 Z' fill='%23E2BE74'/%3E%3Ctext x='256' y='314' text-anchor='middle' font-family='Georgia, serif' font-size='176' font-weight='700' fill='%23FAF6EE'%3EEC%3C/text%3E%3Ctext x='256' y='390' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='600' letter-spacing='7' fill='%23C99A49'%3ECOLOMBIA%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%231F1A17'/%3E%3Crect x='74' y='74' width='364' height='364' rx='64' fill='none' stroke='%23C99A49' stroke-width='7' opacity='0.85'/%3E%3Cpath d='M256 116 L266 140 L290 150 L266 160 L256 184 L246 160 L222 150 L246 140 Z' fill='%23E2BE74'/%3E%3Ctext x='256' y='302' text-anchor='middle' font-family='Georgia, serif' font-size='144' font-weight='700' fill='%23FAF6EE'%3EEC%3C/text%3E%3Ctext x='256' y='368' text-anchor='middle' font-family='sans-serif' font-size='24' font-weight='600' letter-spacing='6' fill='%23C99A49'%3ECOLOMBIA%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -37,6 +37,8 @@
       --no-text: #9C2E2E;
       --warn-bg: #FEF5E6;
       --warn-text: #9C6214;
+      --info-bg: #EAF1FB;
+      --info-text: #225499;
       --whatsapp: #20B858;
       --whatsapp-dark: #189647;
       --danger: #C93B3B;
@@ -586,6 +588,10 @@
       display: flex;
     }
 
+    .modal-backdrop.high-z {
+      z-index: 75;
+    }
+
     @media (min-width: 680px) {
       .modal-backdrop {
         align-items: center;
@@ -1128,8 +1134,27 @@
     }
 
     .admin-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
+    }
+
+    .stock-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+
+    .stock-tag.low {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .stock-tag.out {
+      background: var(--no-bg);
+      color: var(--no-text);
     }
 
     .admin-actions {
@@ -1160,37 +1185,91 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px 12px;
       box-shadow: var(--shadow-sm);
     }
 
     .summary-card-label {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .summary-card-val {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
-      margin-top: 4px;
+      margin-top: 3px;
+    }
+
+    .summary-card-val.profit {
+      color: var(--ok-text);
+    }
+
+    .summary-card-val.receivable {
+      color: var(--info-text);
     }
 
     .summary-card-sub {
-      font-size: 0.72rem;
-      color: var(--ok-text);
+      font-size: 0.71rem;
+      color: var(--text-muted);
       margin-top: 2px;
       font-weight: 600;
+    }
+
+    .method-breakdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .method-breakdown-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+    }
+
+    .method-breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    .method-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.77rem;
+      padding: 4px 6px;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .method-item span {
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .method-item strong {
+      color: var(--text);
+      white-space: nowrap;
     }
 
     .sales-filter-bar {
@@ -1233,6 +1312,14 @@
       color: var(--text-muted);
     }
 
+    .sale-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .sale-status {
       padding: 4px 9px;
       border-radius: 999px;
@@ -1246,6 +1333,11 @@
       color: var(--warn-text);
     }
 
+    .sale-status.por-cobrar {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
     .sale-status.pagado {
       background: var(--ok-bg);
       color: var(--ok-text);
@@ -1254,6 +1346,11 @@
     .sale-status.cancelado {
       background: var(--no-bg);
       color: var(--no-text);
+    }
+
+    .sale-status.vencido {
+      background: var(--danger);
+      color: #FFF;
     }
 
     .sale-details {
@@ -1265,6 +1362,22 @@
 
     .sale-details strong {
       color: var(--text);
+    }
+
+    .receivable-box {
+      background: #F4F7FC;
+      border: 1px solid #D3E0F5;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+
+    .receivable-box .full {
+      grid-column: 1 / -1;
     }
 
     .sale-items-box {
@@ -1285,10 +1398,14 @@
 
     .sale-foot {
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sale-total-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .sale-total {
@@ -1298,37 +1415,54 @@
 
     .sale-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
-    .btn-confirm-pay {
-      padding: 7px 12px;
-      border: none;
+    .btn-sale-act {
+      padding: 7px 10px;
       border-radius: 9px;
-      background: var(--ok-text);
-      color: #FFF;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      border: 1px solid transparent;
     }
 
-    .btn-confirm-pay:disabled {
-      opacity: 0.6;
+    .btn-sale-act:disabled {
+      opacity: 0.55;
       cursor: wait;
     }
 
-    .btn-cancel-sale {
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid #F2D2D2;
-      background: #FFF6F6;
-      color: var(--danger);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+    .btn-sale-pay {
+      background: var(--ok-text);
+      color: #FFF;
     }
 
-    /* Vista rápida de imagen */
+    .btn-sale-fiado {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: #C7DAFA;
+    }
+
+    .btn-sale-abono {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border-color: #E4D0AF;
+    }
+
+    .btn-sale-wa {
+      background: #E8F9EE;
+      color: #167A3C;
+      border-color: #BCE8CC;
+    }
+
+    .btn-sale-cancel {
+      background: #FFF6F6;
+      color: var(--danger);
+      border-color: #F2D2D2;
+    }
+
+    /* Vista rápida de imagen y modales secundarios */
     .preview-dialog {
       max-width: 420px;
       width: 92%;
@@ -1478,6 +1612,17 @@
     </div>
   </div>
 
+  <!-- Submodal Admin para "Por cobrar" y "Registrar abono" -->
+  <div id="saleActionModal" class="modal-backdrop high-z" role="dialog" aria-modal="true" aria-labelledby="saleActionTitle">
+    <div class="preview-dialog" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="saleActionTitle" style="margin:0;font-size:1.05rem;">Acción sobre pedido</h3>
+        <button type="button" class="btn-close" id="closeSaleActionBtn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="saleActionBody"></div>
+    </div>
+  </div>
+
   <!-- Modal Vista rápida de foto -->
   <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="preview-dialog">
@@ -1562,6 +1707,7 @@
       deliveryType: 'Domicilio',
       paymentMethod: '',
       customerName: '',
+      customerPhone: '',
       customerAddress: '',
       customerNote: '',
       submittingOrder: false,
@@ -1575,7 +1721,7 @@
       ventas: [],
       ventasLoading: false,
       ventasError: null,
-      ventasFilter: 'Todas',
+      ventasFilter: 'Todos',
       processingSaleId: null
     };
 
@@ -1591,6 +1737,12 @@
       if (!p) return 0;
       const val = p.stock !== null && p.stock !== undefined ? Number(p.stock) : 1;
       return Math.max(0, Math.floor(Number.isFinite(val) ? val : 0));
+    }
+
+    function getProductCost(p) {
+      if (!p) return 0;
+      const val = p.costo !== null && p.costo !== undefined ? Number(p.costo) : 0;
+      return Math.max(0, Math.round(Number.isFinite(val) ? val : 0));
     }
 
     function isProductAvailable(p) {
@@ -1621,6 +1773,35 @@
       } catch {
         return isoString || '';
       }
+    }
+
+    function formatShortDateOnly(dateStr) {
+      if (!dateStr) return 'Sin fecha';
+      try {
+        const [y, m, d] = String(dateStr).slice(0, 10).split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+        return new Intl.DateTimeFormat('es-CO', {
+          timeZone: 'America/Bogota',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        }).format(dt);
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function parseSaleItems(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === 'string') {
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+      return [];
     }
 
     function escapeHtml(str) {
@@ -1859,7 +2040,7 @@
     }
 
     // =========================================================
-    // RENDERIZADO DEL CATÁLOGO CLIENTE
+    // RENDERIZADO DEL CATÁLOGO CLIENTE (Sin mostrar costo)
     // =========================================================
     function renderCategoryBar() {
       const bar = document.getElementById('categoryBar');
@@ -2179,6 +2360,11 @@
             <input id="custName" class="form-control" type="text" placeholder="Ej: Laura Gómez" value="${escapeHtml(state.customerName)}" />
           </div>
 
+          <div class="form-group">
+            <label class="form-label" for="custPhone">Teléfono / WhatsApp (opcional)</label>
+            <input id="custPhone" class="form-control" type="tel" inputmode="tel" placeholder="Ej: 311 000 0000" value="${escapeHtml(state.customerPhone)}" />
+          </div>
+
           <div class="form-group" id="addressGroup" style="display:${state.deliveryType === 'Domicilio' ? 'block' : 'none'};">
             <label class="form-label" for="custAddress">Dirección de entrega *</label>
             <input id="custAddress" class="form-control" type="text" placeholder="Barrio, calle, número y apto/casa" value="${escapeHtml(state.customerAddress)}" />
@@ -2202,6 +2388,9 @@
       document.getElementById('custName').addEventListener('input', (e) => {
         state.customerName = e.target.value;
       });
+      document.getElementById('custPhone').addEventListener('input', (e) => {
+        state.customerPhone = e.target.value;
+      });
       document.getElementById('custAddress').addEventListener('input', (e) => {
         state.customerAddress = e.target.value;
       });
@@ -2216,6 +2405,7 @@
       const errEl = document.getElementById('checkoutError');
       const btn = document.getElementById('whatsappOrderBtn');
       const name = state.customerName.trim();
+      const phone = state.customerPhone.trim();
       const address = state.customerAddress.trim();
       const note = state.customerNote.trim();
 
@@ -2259,25 +2449,35 @@
       btn.textContent = 'Registrando pedido...';
 
       const { total } = getCartTotals();
-      const itemsPayload = state.cart.map((item) => ({
-        id: item.id,
-        nombre: item.nombre,
-        cantidad: Number(item.qty),
-        precio: Math.round(Number(item.precio)),
-        subtotal: Math.round(Number(item.precio) * Number(item.qty))
-      }));
+      const itemsPayload = state.cart.map((item) => {
+        const prod = state.productos.find((p) => p.id === item.id);
+        const unitCost = prod ? getProductCost(prod) : 0;
+        const unitPrice = Math.round(Number(item.precio));
+        const qty = Number(item.qty);
+        return {
+          id: item.id,
+          nombre: item.nombre,
+          cantidad: qty,
+          precio: unitPrice,
+          costo: unitCost,
+          subtotal: Math.round(unitPrice * qty)
+        };
+      });
 
       try {
         const { error: insertErr } = await sb
           .from('ventas')
           .insert([{
             cliente: name,
+            telefono: phone || null,
             entrega: state.deliveryType,
             direccion: state.deliveryType === 'Domicilio' ? address : null,
             metodo_pago: state.paymentMethod,
             nota: note || null,
             items: itemsPayload,
             total: Math.round(total),
+            abonado: 0,
+            stock_descontado: false,
             estado: 'Pendiente'
           }]);
 
@@ -2299,6 +2499,9 @@
         lines.push(`*Método de pago:* ${state.paymentMethod}`);
         lines.push(`*Cliente:* ${name}`);
 
+        if (phone) {
+          lines.push(`*Teléfono:* ${phone}`);
+        }
         if (state.deliveryType === 'Domicilio') {
           lines.push(`*Dirección:* ${address}`);
         }
@@ -2387,7 +2590,9 @@
         return;
       }
 
-      const pendingCount = state.ventas.filter((v) => v.estado === 'Pendiente').length;
+      const activeBadgeCount = state.ventas.filter(
+        (v) => v.estado === 'Pendiente' || v.estado === 'Por cobrar'
+      ).length;
 
       const topBarHtml = `
         <div class="admin-top-bar">
@@ -2397,7 +2602,7 @@
             </button>
             <button type="button" class="admin-tab-btn ${state.adminTab === 'ventas' ? 'active' : ''}" data-admin-tab="ventas">
               <span>Ventas</span>
-              ${pendingCount > 0 ? `<span class="tab-badge">${pendingCount}</span>` : ''}
+              ${activeBadgeCount > 0 ? `<span class="tab-badge">${activeBadgeCount}</span>` : ''}
             </button>
           </div>
           <button type="button" id="lockAdminBtn" class="btn-mini">Bloquear</button>
@@ -2439,22 +2644,29 @@
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <div class="form-group">
-                <label class="form-label" for="prodPrecio">Precio (COP) *</label>
+                <label class="form-label" for="prodPrecio">Precio venta (COP) *</label>
                 <input id="prodPrecio" class="form-control" type="number" inputmode="numeric" min="0" step="100" required placeholder="45000" value="${editingProduct ? Number(editingProduct.precio) : ''}" />
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="prodStock">Stock (unidades) *</label>
-                <input id="prodStock" class="form-control" type="number" inputmode="numeric" min="0" step="1" required placeholder="1" value="${editingProduct ? getProductStock(editingProduct) : 1}" />
+                <label class="form-label" for="prodCosto">Costo unitario (solo admin)</label>
+                <input id="prodCosto" class="form-control" type="number" inputmode="numeric" min="0" step="100" placeholder="0" value="${editingProduct ? getProductCost(editingProduct) : 0}" />
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="prodCategoria">Categoría *</label>
-              <select id="prodCategoria" class="form-control" required>${catOptions}</select>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+              <div class="form-group">
+                <label class="form-label" for="prodStock">Stock (unidades) *</label>
+                <input id="prodStock" class="form-control" type="number" inputmode="numeric" min="0" step="1" required placeholder="1" value="${editingProduct ? getProductStock(editingProduct) : 1}" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodCategoria">Categoría *</label>
+                <select id="prodCategoria" class="form-control" required>${catOptions}</select>
+              </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-top:12px;">
               <div class="switch-row">
                 <span class="form-label" style="margin:0;">Producto disponible</span>
                 <label class="switch">
@@ -2573,26 +2785,63 @@
       const todayKey = getColombiaDateKey();
       const monthKey = todayKey.slice(0, 7);
 
-      let totalHoy = 0;
-      let countHoy = 0;
-      let totalMes = 0;
-      let countMes = 0;
+      let vendidoHoy = 0;
+      let pagosHoy = 0;
+      let vendidoMes = 0;
+      let pagosMes = 0;
+      let porCobrarTotal = 0;
+      let porCobrarCount = 0;
+      let gananciaMes = 0;
+
+      const methodTotals = {
+        'Nequi': 0,
+        'Daviplata': 0,
+        'Bancolombia / Bre-B': 0,
+        'Efectivo contra entrega': 0
+      };
 
       state.ventas.forEach((v) => {
-        if (v.estado !== 'Pagado') return;
-        const saleDateKey = getColombiaDateKey(v.created_at);
-        const amount = Number(v.total) || 0;
-        if (saleDateKey === todayKey) {
-          totalHoy += amount;
-          countHoy += 1;
+        const total = Math.round(Number(v.total) || 0);
+        const abonado = Math.round(Number(v.abonado) || 0);
+
+        if (v.estado === 'Por cobrar') {
+          porCobrarTotal += Math.max(0, total - abonado);
+          porCobrarCount += 1;
         }
-        if (saleDateKey.slice(0, 7) === monthKey) {
-          totalMes += amount;
-          countMes += 1;
+
+        if (v.estado === 'Pagado') {
+          const paidKey = getColombiaDateKey(v.pagado_en || v.created_at);
+          if (paidKey === todayKey) {
+            vendidoHoy += total;
+            pagosHoy += 1;
+          }
+          if (paidKey.slice(0, 7) === monthKey) {
+            vendidoMes += total;
+            pagosMes += 1;
+
+            if (Object.prototype.hasOwnProperty.call(methodTotals, v.metodo_pago)) {
+              methodTotals[v.metodo_pago] += total;
+            }
+
+            const items = parseSaleItems(v.items);
+            items.forEach((it) => {
+              const precio = Number(it.precio) || 0;
+              const costo = Number(it.costo) || 0;
+              const qty = Number(it.cantidad) || 0;
+              gananciaMes += (precio - costo) * qty;
+            });
+          }
         }
       });
 
-      const filters = ['Todas', 'Pendiente', 'Pagado', 'Cancelado'];
+      const methodBreakdownHtml = METODOS_PAGO.map((m) => `
+        <div class="method-item">
+          <span>${escapeHtml(m)}</span>
+          <strong>${formatCOP(methodTotals[m] || 0)}</strong>
+        </div>
+      `).join('');
+
+      const filters = ['Todos', 'Pendiente', 'Por cobrar', 'Pagado', 'Cancelado'];
       const filterPills = filters.map((f) => `
         <button
           type="button"
@@ -2602,26 +2851,32 @@
       `).join('');
 
       const filteredVentas = state.ventas.filter((v) =>
-        state.ventasFilter === 'Todas' || v.estado === state.ventasFilter
+        state.ventasFilter === 'Todos' || v.estado === state.ventasFilter
       );
 
       let listHtml = '';
       if (filteredVentas.length === 0) {
         listHtml = `
           <div class="state-box" style="padding:26px;">
-            <h3>Sin pedidos ${state.ventasFilter !== 'Todas' ? `en "${state.ventasFilter}"` : ''}</h3>
+            <h3>Sin pedidos ${state.ventasFilter !== 'Todos' ? `en "${state.ventasFilter}"` : ''}</h3>
             <p>Cuando un cliente haga un pedido por WhatsApp aparecerá aquí.</p>
           </div>
         `;
       } else {
         listHtml = filteredVentas.map((v) => {
-          const items = Array.isArray(v.items)
-            ? v.items
-            : (typeof v.items === 'string' ? (() => { try { return JSON.parse(v.items); } catch { return []; } })() : []);
-
-          const statusClass = (v.estado || 'Pendiente').toLowerCase();
-          const isPending = v.estado === 'Pendiente';
+          const items = parseSaleItems(v.items);
+          const estado = v.estado || 'Pendiente';
+          const statusClass = estado.toLowerCase().replace(/\s+/g, '-');
+          const isPending = estado === 'Pendiente';
+          const isPorCobrar = estado === 'Por cobrar';
+          const isCanceled = estado === 'Cancelado';
           const isBusy = state.processingSaleId === v.id;
+
+          const total = Math.round(Number(v.total) || 0);
+          const abonado = Math.round(Number(v.abonado) || 0);
+          const saldo = Math.max(0, total - abonado);
+          const fechaPagoStr = v.fecha_pago ? String(v.fecha_pago).slice(0, 10) : '';
+          const isOverdue = isPorCobrar && fechaPagoStr !== '' && fechaPagoStr < todayKey;
 
           const itemsRows = items.map((it) => `
             <div class="sale-item-line">
@@ -2630,6 +2885,50 @@
             </div>
           `).join('');
 
+          const receivableHtml = isPorCobrar ? `
+            <div class="receivable-box">
+              <div class="full"><strong>Fecha acordada:</strong> ${escapeHtml(formatShortDateOnly(fechaPagoStr))}</div>
+              <div><strong>Abonado:</strong> ${formatCOP(abonado)}</div>
+              <div><strong>Saldo:</strong> <span style="color:var(--info-text);font-weight:700;">${formatCOP(saldo)}</span></div>
+            </div>
+          ` : '';
+
+          let actionsHtml = '';
+          if (isPending) {
+            actionsHtml = `
+              <button type="button" class="btn-sale-act btn-sale-fiado" data-to-receivable="${v.id}" ${isBusy ? 'disabled' : ''}>
+                Pasar a Por cobrar
+              </button>
+              <button type="button" class="btn-sale-act btn-sale-pay" data-confirm-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                ${isBusy ? 'Procesando...' : 'Confirmar pago'}
+              </button>
+              <button type="button" class="btn-sale-act btn-sale-cancel" data-cancel-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                Cancelar
+              </button>
+            `;
+          } else if (isPorCobrar) {
+            actionsHtml = `
+              <button type="button" class="btn-sale-act btn-sale-abono" data-register-abono="${v.id}" ${isBusy ? 'disabled' : ''}>
+                Registrar abono
+              </button>
+              <button type="button" class="btn-sale-act btn-sale-pay" data-confirm-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                ${isBusy ? 'Procesando...' : 'Confirmar pago'}
+              </button>
+              <button type="button" class="btn-sale-act btn-sale-wa" data-remind-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                Recordar por WhatsApp
+              </button>
+              <button type="button" class="btn-sale-act btn-sale-cancel" data-cancel-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                Cancelar
+              </button>
+            `;
+          } else if (!isCanceled) {
+            actionsHtml = `
+              <button type="button" class="btn-sale-act btn-sale-cancel" data-cancel-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                ${isBusy ? 'Procesando...' : 'Cancelar'}
+              </button>
+            `;
+          }
+
           return `
             <article class="sale-card">
               <div class="sale-head">
@@ -2637,31 +2936,31 @@
                   <div class="sale-customer">${escapeHtml(v.cliente)}</div>
                   <div class="sale-date">#${v.id} · ${escapeHtml(formatDateCO(v.created_at))}</div>
                 </div>
-                <span class="sale-status ${escapeHtml(statusClass)}">${escapeHtml(v.estado)}</span>
+                <div class="sale-badges">
+                  ${isOverdue ? '<span class="sale-status vencido">Vencido</span>' : ''}
+                  <span class="sale-status ${escapeHtml(statusClass)}">${escapeHtml(estado)}</span>
+                </div>
               </div>
 
               <div class="sale-details">
+                ${v.telefono ? `<div><strong>Teléfono:</strong> ${escapeHtml(v.telefono)}</div>` : ''}
                 <div><strong>Entrega:</strong> ${escapeHtml(v.entrega)}${v.direccion ? ` — ${escapeHtml(v.direccion)}` : ''}</div>
                 <div><strong>Pago:</strong> ${escapeHtml(v.metodo_pago)}</div>
                 ${v.nota ? `<div><strong>Nota:</strong> ${escapeHtml(v.nota)}</div>` : ''}
+                ${estado === 'Pagado' && v.pagado_en ? `<div><strong>Pagado el:</strong> ${escapeHtml(formatDateCO(v.pagado_en))}</div>` : ''}
               </div>
+
+              ${receivableHtml}
 
               <div class="sale-items-box">
                 ${itemsRows || '<div class="sale-item-line"><span>Sin detalle de productos</span></div>'}
               </div>
 
               <div class="sale-foot">
-                <div class="sale-total">Total: ${formatCOP(v.total)}</div>
-                ${isPending ? `
-                  <div class="sale-actions">
-                    <button type="button" class="btn-confirm-pay" data-confirm-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
-                      ${isBusy ? 'Procesando...' : 'Confirmar pago'}
-                    </button>
-                    <button type="button" class="btn-cancel-sale" data-cancel-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
-                      Cancelar
-                    </button>
-                  </div>
-                ` : ''}
+                <div class="sale-total-row">
+                  <div class="sale-total">Total: ${formatCOP(total)}</div>
+                </div>
+                ${actionsHtml ? `<div class="sale-actions">${actionsHtml}</div>` : ''}
               </div>
             </article>
           `;
@@ -2671,15 +2970,30 @@
       return `
         <div class="sales-summary-grid">
           <div class="summary-card">
-            <div class="summary-card-label">Total vendido hoy</div>
-            <div class="summary-card-val">${formatCOP(totalHoy)}</div>
-            <div class="summary-card-sub">${countHoy} ${countHoy === 1 ? 'pago confirmado' : 'pagos confirmados'}</div>
+            <div class="summary-card-label">Vendido hoy</div>
+            <div class="summary-card-val">${formatCOP(vendidoHoy)}</div>
+            <div class="summary-card-sub">${pagosHoy} ${pagosHoy === 1 ? 'pago' : 'pagos'}</div>
           </div>
           <div class="summary-card">
             <div class="summary-card-label">Vendido este mes</div>
-            <div class="summary-card-val">${formatCOP(totalMes)}</div>
-            <div class="summary-card-sub">${countMes} ${countMes === 1 ? 'pago confirmado' : 'pagos confirmados'}</div>
+            <div class="summary-card-val">${formatCOP(vendidoMes)}</div>
+            <div class="summary-card-sub">${pagosMes} ${pagosMes === 1 ? 'pago' : 'pagos'}</div>
           </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Por cobrar</div>
+            <div class="summary-card-val receivable">${formatCOP(porCobrarTotal)}</div>
+            <div class="summary-card-sub">${porCobrarCount} ${porCobrarCount === 1 ? 'pedido' : 'pedidos'}</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Ganancia del mes</div>
+            <div class="summary-card-val profit">${formatCOP(gananciaMes)}</div>
+            <div class="summary-card-sub">Solo pedidos pagados</div>
+          </div>
+        </div>
+
+        <div class="method-breakdown">
+          <div class="method-breakdown-title">Desglose del mes por método de pago</div>
+          <div class="method-breakdown-grid">${methodBreakdownHtml}</div>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
@@ -2716,6 +3030,15 @@
       listEl.innerHTML = filtered.map((p) => {
         const disp = p.disponible !== false;
         const stock = getProductStock(p);
+        const costo = getProductCost(p);
+
+        let stockTag = '';
+        if (stock <= 0) {
+          stockTag = '<span class="stock-tag out">Agotado</span>';
+        } else if (stock === 1) {
+          stockTag = '<span class="stock-tag low">Stock bajo</span>';
+        }
+
         return `
           <div class="admin-row">
             <div class="admin-thumb">
@@ -2726,7 +3049,8 @@
             </div>
             <div class="admin-meta">
               <div class="admin-name">${escapeHtml(p.nombre)}</div>
-              <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)} · Stock: <strong>${stock}</strong></div>
+              <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)} · Costo: ${formatCOP(costo)} · Stock: <strong>${stock}</strong></div>
+              ${stockTag}
             </div>
             <div class="admin-actions">
               <label class="switch" title="${disp ? 'Disponible' : 'No disponible'}">
@@ -2751,13 +3075,15 @@
       const nombre = document.getElementById('prodNombre').value.trim();
       const precioRaw = document.getElementById('prodPrecio').value.trim();
       const precio = Math.round(Number(precioRaw));
+      const costoRaw = document.getElementById('prodCosto').value.trim();
+      const costo = costoRaw === '' ? 0 : Math.max(0, Math.round(Number(costoRaw)));
       const stockRaw = document.getElementById('prodStock').value.trim();
       const stock = Math.max(0, Math.floor(Number(stockRaw)));
       const categoria = document.getElementById('prodCategoria').value;
       const disponible = document.getElementById('prodDisponible').checked;
 
-      if (!nombre || !Number.isFinite(precio) || precio < 0 || !Number.isFinite(stock)) {
-        errEl.textContent = 'Verifica el nombre, un precio válido en COP y el stock.';
+      if (!nombre || !Number.isFinite(precio) || precio < 0 || !Number.isFinite(costo) || !Number.isFinite(stock)) {
+        errEl.textContent = 'Verifica el nombre, precio, costo y stock en COP.';
         errEl.classList.add('visible');
         return;
       }
@@ -2795,6 +3121,7 @@
         const payload = {
           nombre,
           precio,
+          costo,
           stock,
           categoria,
           imagen_url: imagenUrl || null,
@@ -2877,14 +3204,241 @@
       renderAdminPanel();
     }
 
-    async function confirmSalePayment(saleId) {
-      if (state.processingSaleId) return;
+    // =========================================================
+    // GESTIÓN DE STOCK Y ACCIONES SOBRE VENTAS
+    // =========================================================
+    async function adjustProductsStock(items, direction) {
+      // direction: -1 para descontar, +1 para devolver
+      for (const item of items) {
+        if (!item || !item.id) continue;
+        const qty = Math.max(0, Math.floor(Number(item.cantidad) || 0));
+        if (qty <= 0) continue;
+
+        const { data: prodData, error: prodErr } = await sb
+          .from('productos')
+          .select('id, stock, disponible')
+          .eq('id', item.id)
+          .maybeSingle();
+
+        if (prodErr || !prodData) continue;
+
+        const currentStock = getProductStock(prodData);
+        let newStock = currentStock;
+        const prodUpdate = {};
+
+        if (direction === -1) {
+          newStock = Math.max(0, currentStock - qty);
+          prodUpdate.stock = newStock;
+          if (newStock === 0) {
+            prodUpdate.disponible = false;
+          }
+        } else if (direction === 1) {
+          newStock = currentStock + qty;
+          prodUpdate.stock = newStock;
+          if (newStock > 0) {
+            prodUpdate.disponible = true;
+          }
+        }
+
+        await sb
+          .from('productos')
+          .update(prodUpdate)
+          .eq('id', item.id);
+      }
+    }
+
+    function openToReceivableModal(saleId) {
       const venta = state.ventas.find((v) => v.id === saleId);
       if (!venta || venta.estado !== 'Pendiente') return;
 
-      if (!confirm(`¿Confirmar el pago de ${venta.cliente} por ${formatCOP(venta.total)} y descontar del stock?`)) {
-        return;
-      }
+      const total = Math.round(Number(venta.total) || 0);
+      const todayKey = getColombiaDateKey();
+
+      document.getElementById('saleActionTitle').textContent = 'Pasar a Por cobrar';
+      document.getElementById('saleActionBody').innerHTML = `
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);">
+          Pedido #${venta.id} de <strong>${escapeHtml(venta.cliente)}</strong> · Total: <strong>${formatCOP(total)}</strong>.
+          Al guardar se descontará el stock de los productos.
+        </p>
+
+        <form id="toReceivableForm">
+          <div class="form-group">
+            <label class="form-label" for="receivableDate">Fecha acordada de pago *</label>
+            <input id="receivableDate" class="form-control" type="date" required value="${todayKey}" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="receivableInitial">Abono inicial (COP, opcional)</label>
+            <input id="receivableInitial" class="form-control" type="number" inputmode="numeric" min="0" max="${total}" step="100" value="0" />
+          </div>
+
+          <div id="saleActionError" class="error-msg" style="margin-bottom:10px;"></div>
+
+          <button type="submit" id="confirmReceivableBtn" class="btn-primary">Guardar como Por cobrar</button>
+        </form>
+      `;
+
+      document.getElementById('saleActionModal').classList.add('open');
+
+      document.getElementById('toReceivableForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('saleActionError');
+        const submitBtn = document.getElementById('confirmReceivableBtn');
+        const fechaPago = document.getElementById('receivableDate').value;
+        const abonoRaw = document.getElementById('receivableInitial').value.trim();
+        const abono = abonoRaw === '' ? 0 : Math.round(Number(abonoRaw));
+
+        if (!fechaPago) {
+          errEl.textContent = 'Selecciona la fecha acordada de pago.';
+          errEl.classList.add('visible');
+          return;
+        }
+        if (!Number.isFinite(abono) || abono < 0 || abono > total) {
+          errEl.textContent = `El abono debe estar entre $ 0 y ${formatCOP(total)}.`;
+          errEl.classList.add('visible');
+          return;
+        }
+
+        errEl.classList.remove('visible');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Guardando...';
+        state.processingSaleId = saleId;
+
+        try {
+          const shouldDeduct = !venta.stock_descontado;
+          const { data: updated, error } = await sb
+            .from('ventas')
+            .update({
+              estado: 'Por cobrar',
+              fecha_pago: fechaPago,
+              abonado: abono,
+              stock_descontado: true
+            })
+            .eq('id', saleId)
+            .eq('estado', 'Pendiente')
+            .select();
+
+          if (error) throw error;
+          if (!updated || updated.length === 0) {
+            showToast('Este pedido ya cambió de estado');
+          } else {
+            if (shouldDeduct) {
+              await adjustProductsStock(parseSaleItems(venta.items), -1);
+            }
+            showToast('Pedido pasado a Por cobrar');
+          }
+
+          document.getElementById('saleActionModal').classList.remove('open');
+          await Promise.all([fetchProductos(), fetchVentas()]);
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'Error al guardar: ' + (err.message || 'intenta de nuevo.');
+          errEl.classList.add('visible');
+        } finally {
+          state.processingSaleId = null;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Guardar como Por cobrar';
+          renderAdminPanel();
+        }
+      });
+    }
+
+    function openRegisterAbonoModal(saleId) {
+      const venta = state.ventas.find((v) => v.id === saleId);
+      if (!venta || venta.estado !== 'Por cobrar') return;
+
+      const total = Math.round(Number(venta.total) || 0);
+      const abonadoActual = Math.round(Number(venta.abonado) || 0);
+      const saldo = Math.max(0, total - abonadoActual);
+
+      document.getElementById('saleActionTitle').textContent = 'Registrar abono';
+      document.getElementById('saleActionBody').innerHTML = `
+        <div class="receivable-box" style="margin-bottom:12px;">
+          <div><strong>Total pedido:</strong> ${formatCOP(total)}</div>
+          <div><strong>Abonado:</strong> ${formatCOP(abonadoActual)}</div>
+          <div class="full"><strong>Saldo pendiente:</strong> <span style="color:var(--info-text);font-weight:700;">${formatCOP(saldo)}</span></div>
+        </div>
+
+        <form id="abonoForm">
+          <div class="form-group">
+            <label class="form-label" for="abonoMonto">Valor del abono (COP) *</label>
+            <input id="abonoMonto" class="form-control" type="number" inputmode="numeric" min="100" max="${saldo}" step="100" required placeholder="${saldo}" />
+          </div>
+          <p style="margin:6px 0 12px;font-size:0.75rem;color:var(--text-muted);">
+            Si el abono cubre todo el saldo, el pedido pasará automáticamente a <strong>Pagado</strong>.
+          </p>
+          <div id="saleActionError" class="error-msg" style="margin-bottom:10px;"></div>
+          <button type="submit" id="saveAbonoBtn" class="btn-primary">Guardar abono</button>
+        </form>
+      `;
+
+      document.getElementById('saleActionModal').classList.add('open');
+
+      document.getElementById('abonoForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('saleActionError');
+        const submitBtn = document.getElementById('saveAbonoBtn');
+        const monto = Math.round(Number(document.getElementById('abonoMonto').value.trim()));
+
+        if (!Number.isFinite(monto) || monto <= 0 || monto > saldo) {
+          errEl.textContent = `Ingresa un abono entre $ 1 y ${formatCOP(saldo)}.`;
+          errEl.classList.add('visible');
+          return;
+        }
+
+        errEl.classList.remove('visible');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Guardando...';
+        state.processingSaleId = saleId;
+
+        const nuevoAbonado = Math.min(total, abonadoActual + monto);
+        const quedaPagado = nuevoAbonado >= total;
+
+        const updatePayload = {
+          abonado: nuevoAbonado
+        };
+        if (quedaPagado) {
+          updatePayload.estado = 'Pagado';
+          updatePayload.pagado_en = new Date().toISOString();
+        }
+
+        try {
+          const { error } = await sb
+            .from('ventas')
+            .update(updatePayload)
+            .eq('id', saleId)
+            .eq('estado', 'Por cobrar');
+
+          if (error) throw error;
+
+          document.getElementById('saleActionModal').classList.remove('open');
+          showToast(quedaPagado ? 'Saldo completado: pedido Pagado' : 'Abono registrado');
+          await fetchVentas();
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'Error al registrar abono: ' + (err.message || 'intenta de nuevo.');
+          errEl.classList.add('visible');
+        } finally {
+          state.processingSaleId = null;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Guardar abono';
+          renderAdminPanel();
+        }
+      });
+    }
+
+    async function confirmSalePayment(saleId) {
+      if (state.processingSaleId) return;
+      const venta = state.ventas.find((v) => v.id === saleId);
+      if (!venta || (venta.estado !== 'Pendiente' && venta.estado !== 'Por cobrar')) return;
+
+      const total = Math.round(Number(venta.total) || 0);
+      const shouldDeduct = !venta.stock_descontado;
+      const msg = shouldDeduct
+        ? `¿Confirmar el pago de ${venta.cliente} por ${formatCOP(total)} y descontar el stock?`
+        : `¿Confirmar el pago completo de ${venta.cliente} (${formatCOP(total)})?`;
+
+      if (!confirm(msg)) return;
 
       state.processingSaleId = saleId;
       renderAdminPanel();
@@ -2892,9 +3446,14 @@
       try {
         const { data: updatedSale, error: saleErr } = await sb
           .from('ventas')
-          .update({ estado: 'Pagado' })
+          .update({
+            estado: 'Pagado',
+            abonado: total,
+            pagado_en: new Date().toISOString(),
+            stock_descontado: true
+          })
           .eq('id', saleId)
-          .eq('estado', 'Pendiente')
+          .in('estado', ['Pendiente', 'Por cobrar'])
           .select();
 
         if (saleErr) throw saleErr;
@@ -2904,37 +3463,11 @@
           return;
         }
 
-        const items = Array.isArray(venta.items)
-          ? venta.items
-          : (typeof venta.items === 'string' ? (() => { try { return JSON.parse(venta.items); } catch { return []; } })() : []);
-
-        for (const item of items) {
-          if (!item || !item.id) continue;
-          const soldQty = Math.max(0, Math.floor(Number(item.cantidad) || 0));
-          if (soldQty <= 0) continue;
-
-          const { data: prodData, error: prodErr } = await sb
-            .from('productos')
-            .select('id, stock, disponible')
-            .eq('id', item.id)
-            .maybeSingle();
-
-          if (prodErr || !prodData) continue;
-
-          const currentStock = getProductStock(prodData);
-          const newStock = Math.max(0, currentStock - soldQty);
-          const prodUpdate = { stock: newStock };
-          if (newStock === 0) {
-            prodUpdate.disponible = false;
-          }
-
-          await sb
-            .from('productos')
-            .update(prodUpdate)
-            .eq('id', item.id);
+        if (shouldDeduct) {
+          await adjustProductsStock(parseSaleItems(venta.items), -1);
         }
 
-        showToast('Pago confirmado y stock actualizado');
+        showToast(shouldDeduct ? 'Pago confirmado y stock descontado' : 'Pago confirmado');
         await Promise.all([fetchProductos(), fetchVentas()]);
       } catch (err) {
         console.error('Error confirmando pago:', err);
@@ -2945,27 +3478,79 @@
       }
     }
 
+    function sendPaymentReminder(saleId) {
+      const venta = state.ventas.find((v) => v.id === saleId);
+      if (!venta) return;
+
+      const items = parseSaleItems(venta.items);
+      const productosTexto = items.map((i) => `${i.nombre} x${i.cantidad}`).join(', ') || 'tu pedido';
+      const total = Math.round(Number(venta.total) || 0);
+      const abonado = Math.round(Number(venta.abonado) || 0);
+      const saldo = Math.max(0, total - abonado);
+      const fechaTexto = venta.fecha_pago ? formatShortDateOnly(venta.fecha_pago) : 'la fecha acordada';
+
+      const msg = [
+        `Hola ${venta.cliente} 😊✨`,
+        `Te escribimos de *Esencia Colombiana* para recordarte amablemente tu saldo pendiente de *${formatCOP(saldo)} COP* por tu pedido (${productosTexto}), con fecha acordada para el *${fechaTexto}*.`,
+        '',
+        '¡Quedamos atentos, mil gracias! 💛'
+      ].join('\n');
+
+      let waTarget = '';
+      if (venta.telefono) {
+        let digits = String(venta.telefono).replace(/\D/g, '');
+        if (digits.length === 10 && digits.startsWith('3')) {
+          digits = '57' + digits;
+        }
+        waTarget = digits;
+      }
+
+      const waUrl = waTarget
+        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    }
+
     async function cancelSale(saleId) {
       if (state.processingSaleId) return;
       const venta = state.ventas.find((v) => v.id === saleId);
-      if (!venta || venta.estado !== 'Pendiente') return;
+      if (!venta || venta.estado === 'Cancelado') return;
 
-      if (!confirm(`¿Seguro que deseas cancelar el pedido #${saleId} de ${venta.cliente}?`)) {
-        return;
-      }
+      const wasDeducted = venta.stock_descontado === true;
+      const msg = wasDeducted
+        ? `¿Cancelar el pedido #${saleId} de ${venta.cliente}? Se devolverán las unidades al stock.`
+        : `¿Seguro que deseas cancelar el pedido #${saleId} de ${venta.cliente}?`;
+
+      if (!confirm(msg)) return;
 
       state.processingSaleId = saleId;
       renderAdminPanel();
 
       try {
-        const { error } = await sb
+        const { data: updated, error } = await sb
           .from('ventas')
-          .update({ estado: 'Cancelado' })
-          .eq('id', saleId);
+          .update({
+            estado: 'Cancelado',
+            stock_descontado: false
+          })
+          .eq('id', saleId)
+          .neq('estado', 'Cancelado')
+          .select();
 
         if (error) throw error;
-        showToast('Pedido cancelado');
-        await fetchVentas();
+
+        if (updated && updated.length > 0 && wasDeducted) {
+          await adjustProductsStock(parseSaleItems(venta.items), +1);
+          showToast('Pedido cancelado y stock devuelto');
+        } else {
+          showToast('Pedido cancelado');
+        }
+
+        await Promise.all([fetchProductos(), fetchVentas()]);
       } catch (err) {
         console.error('Error cancelando venta:', err);
         showToast('No se pudo cancelar el pedido');
@@ -3074,6 +3659,9 @@
 
       document.getElementById('footerAdminBtn').addEventListener('click', openAdminModal);
       document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+      document.getElementById('closeSaleActionBtn').addEventListener('click', () => {
+        document.getElementById('saleActionModal').classList.remove('open');
+      });
 
       document.getElementById('adminBody').addEventListener('click', (e) => {
         const tabBtn = e.target.closest('[data-admin-tab]');
@@ -3096,6 +3684,24 @@
         if (filterBtn) {
           state.ventasFilter = filterBtn.dataset.ventaFilter;
           renderAdminPanel();
+          return;
+        }
+
+        const toRecBtn = e.target.closest('[data-to-receivable]');
+        if (toRecBtn) {
+          openToReceivableModal(Number(toRecBtn.dataset.toReceivable));
+          return;
+        }
+
+        const abonoBtn = e.target.closest('[data-register-abono]');
+        if (abonoBtn) {
+          openRegisterAbonoModal(Number(abonoBtn.dataset.registerAbono));
+          return;
+        }
+
+        const remindBtn = e.target.closest('[data-remind-sale]');
+        if (remindBtn) {
+          sendPaymentReminder(Number(remindBtn.dataset.remindSale));
           return;
         }
 

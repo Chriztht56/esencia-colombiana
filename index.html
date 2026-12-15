@@ -35,6 +35,8 @@
       --ok-text: #186B3B;
       --no-bg: #FCECEC;
       --no-text: #9C2E2E;
+      --warn-bg: #FEF5E6;
+      --warn-text: #9C6214;
       --whatsapp: #20B858;
       --whatsapp-dark: #189647;
       --danger: #C93B3B;
@@ -371,7 +373,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 5px;
+      gap: 4px;
     }
 
     .product-cat {
@@ -402,6 +404,17 @@
       padding-top: 2px;
     }
 
+    .product-stock {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .product-stock.low {
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
     .btn-add {
       margin-top: 6px;
       width: 100%;
@@ -410,7 +423,7 @@
       border-radius: 10px;
       background: var(--text);
       color: #FFF;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -582,7 +595,7 @@
 
     .drawer {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 92vh;
       background: var(--bg);
       border-radius: 22px 22px 0 0;
@@ -705,6 +718,12 @@
       margin-top: 2px;
     }
 
+    .cart-stock-hint {
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
     .cart-controls {
       display: flex;
       align-items: center;
@@ -730,6 +749,11 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
     }
 
     .qty-val {
@@ -802,21 +826,33 @@
     }
 
     .seg-btn {
-      padding: 10px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-align: center;
+      transition: all 0.15s;
     }
 
     .seg-btn.active {
       background: var(--gold-soft);
       border-color: var(--gold);
       color: var(--gold-dark);
+    }
+
+    .payment-note-box {
+      margin-top: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #E4D0AF;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 600;
     }
 
     .summary-row {
@@ -845,8 +881,13 @@
       box-shadow: 0 6px 16px rgba(32, 184, 88, 0.28);
     }
 
-    .btn-whatsapp:active {
+    .btn-whatsapp:active:not(:disabled) {
       background: var(--whatsapp-dark);
+    }
+
+    .btn-whatsapp:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     .error-msg {
@@ -895,6 +936,54 @@
     .btn-primary:disabled {
       opacity: 0.6;
       cursor: wait;
+    }
+
+    .admin-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      flex: 1;
+    }
+
+    .admin-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-badge {
+      background: var(--gold);
+      color: #FFF;
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     .switch-row {
@@ -1039,7 +1128,7 @@
     }
 
     .admin-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -1064,6 +1153,179 @@
       color: var(--danger);
       border-color: #F2D2D2;
       background: #FFF6F6;
+    }
+
+    /* Pestaña Ventas en Admin */
+    .sales-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .summary-card-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .summary-card-sub {
+      font-size: 0.72rem;
+      color: var(--ok-text);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .sales-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .sales-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sale-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sale-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sale-customer {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .sale-date {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .sale-status {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sale-status.pendiente {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .sale-status.pagado {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .sale-status.cancelado {
+      background: var(--no-bg);
+      color: var(--no-text);
+    }
+
+    .sale-details {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .sale-details strong {
+      color: var(--text);
+    }
+
+    .sale-items-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.79rem;
+      margin-bottom: 10px;
+    }
+
+    .sale-item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .sale-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sale-total {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .sale-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-confirm-pay {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 9px;
+      background: var(--ok-text);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm-pay:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-cancel-sale {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #F2D2D2;
+      background: #FFF6F6;
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* Vista rápida de imagen */
@@ -1257,6 +1519,19 @@
     const ADMIN_PIN = '2026';
     const WHATSAPP_NUMBER = '573114819919';
 
+    const METODOS_PAGO = [
+      'Nequi',
+      'Daviplata',
+      'Bancolombia / Bre-B',
+      'Efectivo contra entrega'
+    ];
+
+    const METODOS_DIGITALES = [
+      'Nequi',
+      'Daviplata',
+      'Bancolombia / Bre-B'
+    ];
+
     const SUPABASE_URL = 'https://rxbgxpmbvqbimmokbcyg.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_A9GVZuOOjC0UCJTy2w6Uww_lNz982rE';
     const STORAGE_BUCKET = 'fotos-catalogo';
@@ -1285,15 +1560,23 @@
       category: 'Todas',
       cart: loadCart(),
       deliveryType: 'Domicilio',
+      paymentMethod: '',
       customerName: '',
       customerAddress: '',
       customerNote: '',
+      submittingOrder: false,
       adminUnlocked: sessionStorage.getItem('ec_admin_unlocked') === '1',
+      adminTab: 'productos', // 'productos' | 'ventas'
       editingId: null,
       adminSearch: '',
       pendingFile: null,
       existingImageUrl: null,
-      savingProduct: false
+      savingProduct: false,
+      ventas: [],
+      ventasLoading: false,
+      ventasError: null,
+      ventasFilter: 'Todas',
+      processingSaleId: null
     };
 
     // =========================================================
@@ -1302,6 +1585,42 @@
     function formatCOP(valor) {
       const num = Math.round(Number(valor) || 0);
       return '$ ' + num.toLocaleString('es-CO', { maximumFractionDigits: 0 });
+    }
+
+    function getProductStock(p) {
+      if (!p) return 0;
+      const val = p.stock !== null && p.stock !== undefined ? Number(p.stock) : 1;
+      return Math.max(0, Math.floor(Number.isFinite(val) ? val : 0));
+    }
+
+    function isProductAvailable(p) {
+      if (!p) return false;
+      return p.disponible !== false && getProductStock(p) > 0;
+    }
+
+    function getColombiaDateKey(dateInput) {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Bogota',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(d);
+    }
+
+    function formatDateCO(isoString) {
+      try {
+        return new Intl.DateTimeFormat('es-CO', {
+          timeZone: 'America/Bogota',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date(isoString));
+      } catch {
+        return isoString || '';
+      }
     }
 
     function escapeHtml(str) {
@@ -1335,7 +1654,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function placeholderSVG(size = 34) {
@@ -1443,6 +1762,42 @@
     // =========================================================
     // CARGA DE DATOS DESDE SUPABASE
     // =========================================================
+    function syncCartWithCatalog() {
+      if (state.productos.length === 0 || state.cart.length === 0) return;
+
+      let changed = false;
+      const updatedCart = [];
+
+      for (const item of state.cart) {
+        const prod = state.productos.find((p) => p.id === item.id);
+        if (!prod || !isProductAvailable(prod)) {
+          changed = true;
+          continue;
+        }
+        const maxStock = getProductStock(prod);
+        const clampedQty = Math.min(item.qty, maxStock);
+        if (clampedQty !== item.qty || item.precio !== Number(prod.precio) || item.stock !== maxStock) {
+          changed = true;
+        }
+        if (clampedQty > 0) {
+          updatedCart.push({
+            id: prod.id,
+            nombre: prod.nombre,
+            precio: Number(prod.precio),
+            imagen_url: prod.imagen_url || '',
+            stock: maxStock,
+            qty: clampedQty
+          });
+        }
+      }
+
+      if (changed) {
+        state.cart = updatedCart;
+        saveCart();
+        updateCartUI();
+      }
+    }
+
     async function fetchProductos() {
       state.loading = true;
       state.error = null;
@@ -1460,11 +1815,46 @@
         state.error = 'No se pudo cargar el catálogo. Revisa tu conexión e intenta de nuevo.';
       } else {
         state.productos = data || [];
+        syncCartWithCatalog();
       }
 
       renderCatalog();
-      if (document.getElementById('adminModal').classList.contains('open') && state.adminUnlocked) {
+      if (
+        document.getElementById('adminModal').classList.contains('open') &&
+        state.adminUnlocked &&
+        state.adminTab === 'productos'
+      ) {
         renderAdminList();
+      }
+    }
+
+    async function fetchVentas() {
+      state.ventasLoading = true;
+      state.ventasError = null;
+      if (state.adminUnlocked && state.adminTab === 'ventas') {
+        renderAdminPanel();
+      }
+
+      const { data, error } = await sb
+        .from('ventas')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      state.ventasLoading = false;
+
+      if (error) {
+        console.error('Error cargando ventas:', error);
+        state.ventasError = 'No se pudieron cargar las ventas. Verifica la tabla public.ventas.';
+      } else {
+        state.ventas = data || [];
+      }
+
+      if (
+        document.getElementById('adminModal').classList.contains('open') &&
+        state.adminUnlocked &&
+        state.adminTab === 'ventas'
+      ) {
+        renderAdminPanel();
       }
     }
 
@@ -1550,8 +1940,19 @@
 
       const gridHtml = items.map((p) => {
         const inCartItem = state.cart.find((c) => c.id === p.id);
-        const disponible = p.disponible !== false;
+        const stock = getProductStock(p);
+        const disponible = isProductAvailable(p);
         const hasImg = p.imagen_url && p.imagen_url.trim() !== '';
+        const atMaxStock = inCartItem && inCartItem.qty >= stock;
+
+        let buttonLabel = 'Agregar al pedido';
+        if (!disponible) {
+          buttonLabel = 'No disponible';
+        } else if (atMaxStock) {
+          buttonLabel = `Máx. en bolsa (${inCartItem.qty})`;
+        } else if (inCartItem) {
+          buttonLabel = `Agregar otra (${inCartItem.qty})`;
+        }
 
         return `
           <article class="product-card">
@@ -1569,16 +1970,17 @@
               <div class="product-cat">${escapeHtml(p.categoria)}</div>
               <h2 class="product-name">${escapeHtml(p.nombre)}</h2>
               <div class="product-price">${formatCOP(p.precio)}</div>
+              ${stock > 0 && p.disponible !== false
+                ? `<div class="product-stock ${stock <= 2 ? 'low' : ''}">${stock} ${stock === 1 ? 'unidad disponible' : 'unidades disponibles'}</div>`
+                : `<div class="product-stock">Sin unidades</div>`
+              }
               <button
                 type="button"
                 class="btn-add ${inCartItem ? 'in-cart' : ''}"
                 data-add-id="${p.id}"
-                ${disponible ? '' : 'disabled'}
+                ${(!disponible || atMaxStock) ? 'disabled' : ''}
               >
-                ${!disponible
-                  ? 'No disponible'
-                  : (inCartItem ? `Agregar otra (${inCartItem.qty})` : 'Agregar al pedido')
-                }
+                ${escapeHtml(buttonLabel)}
               </button>
             </div>
           </article>
@@ -1589,24 +1991,32 @@
     }
 
     // =========================================================
-    // CARRITO DE COMPRAS Y WHATSAPP
+    // CARRITO DE COMPRAS, MÉTODO DE PAGO Y WHATSAPP
     // =========================================================
     function addToCart(productId) {
       const product = state.productos.find((p) => p.id === productId);
-      if (!product || product.disponible === false) return;
+      if (!product || !isProductAvailable(product)) return;
 
+      const stock = getProductStock(product);
       const existing = state.cart.find((c) => c.id === productId);
+
       if (existing) {
+        if (existing.qty >= stock) {
+          showToast(`Solo hay ${stock} ${stock === 1 ? 'unidad disponible' : 'unidades disponibles'}`);
+          return;
+        }
         existing.qty += 1;
         existing.nombre = product.nombre;
         existing.precio = Number(product.precio);
         existing.imagen_url = product.imagen_url || '';
+        existing.stock = stock;
       } else {
         state.cart.push({
           id: product.id,
           nombre: product.nombre,
           precio: Number(product.precio),
           imagen_url: product.imagen_url || '',
+          stock,
           qty: 1
         });
       }
@@ -1621,8 +2031,19 @@
       const idx = state.cart.findIndex((c) => c.id === productId);
       if (idx === -1) return;
 
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) {
+      const item = state.cart[idx];
+      if (delta > 0) {
+        const prod = state.productos.find((p) => p.id === productId);
+        const maxStock = prod ? getProductStock(prod) : Math.max(1, Number(item.stock ?? 1));
+        if (item.qty >= maxStock) {
+          showToast(`Solo hay ${maxStock} ${maxStock === 1 ? 'unidad disponible' : 'unidades disponibles'}`);
+          return;
+        }
+        item.stock = maxStock;
+      }
+
+      item.qty += delta;
+      if (item.qty <= 0) {
         state.cart.splice(idx, 1);
       }
 
@@ -1675,6 +2096,17 @@
       document.getElementById('cartModal').classList.remove('open');
     }
 
+    function renderPaymentNote() {
+      if (!METODOS_DIGITALES.includes(state.paymentMethod)) {
+        return '';
+      }
+      return `
+        <div class="payment-note-box">
+          Al confirmar por WhatsApp te enviaremos los datos para pagar por ${escapeHtml(state.paymentMethod)}.
+        </div>
+      `;
+    }
+
     function renderCartDrawer() {
       const body = document.getElementById('cartBody');
       const footer = document.getElementById('cartFooter');
@@ -1693,7 +2125,10 @@
       footer.style.display = 'block';
 
       const itemsHtml = state.cart.map((item) => {
+        const prod = state.productos.find((p) => p.id === item.id);
+        const maxStock = prod ? getProductStock(prod) : Math.max(1, Number(item.stock ?? 1));
         const subtotal = Number(item.precio) * item.qty;
+
         return `
           <div class="cart-item">
             <div class="cart-thumb">
@@ -1705,11 +2140,12 @@
             <div class="cart-info">
               <div class="cart-item-name">${escapeHtml(item.nombre)}</div>
               <div class="cart-item-sub">${formatCOP(item.precio)} c/u · Subtotal: <strong>${formatCOP(subtotal)}</strong></div>
+              <div class="cart-stock-hint">Disponibles: ${maxStock} ${maxStock === 1 ? 'unidad' : 'unidades'}</div>
               <div class="cart-controls">
                 <div class="qty-box">
                   <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Restar">−</button>
                   <span class="qty-val">${item.qty}</span>
-                  <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Sumar">+</button>
+                  <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Sumar" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
                 </div>
                 <button type="button" class="btn-remove" data-remove-id="${item.id}">Eliminar</button>
               </div>
@@ -1718,12 +2154,20 @@
         `;
       }).join('');
 
+      const paymentBtnsHtml = METODOS_PAGO.map((m) => `
+        <button
+          type="button"
+          class="seg-btn ${state.paymentMethod === m ? 'active' : ''}"
+          data-payment="${escapeHtml(m)}"
+        >${escapeHtml(m)}</button>
+      `).join('');
+
       body.innerHTML = `
         <div class="cart-list">${itemsHtml}</div>
 
         <div class="form-card">
           <div class="form-group">
-            <label class="form-label">Tipo de entrega</label>
+            <label class="form-label">Tipo de entrega *</label>
             <div class="segmented">
               <button type="button" class="seg-btn ${state.deliveryType === 'Domicilio' ? 'active' : ''}" data-delivery="Domicilio">Domicilio</button>
               <button type="button" class="seg-btn ${state.deliveryType === 'Recogida' ? 'active' : ''}" data-delivery="Recogida">Recogida</button>
@@ -1738,6 +2182,12 @@
           <div class="form-group" id="addressGroup" style="display:${state.deliveryType === 'Domicilio' ? 'block' : 'none'};">
             <label class="form-label" for="custAddress">Dirección de entrega *</label>
             <input id="custAddress" class="form-control" type="text" placeholder="Barrio, calle, número y apto/casa" value="${escapeHtml(state.customerAddress)}" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Método de pago *</label>
+            <div class="segmented">${paymentBtnsHtml}</div>
+            ${renderPaymentNote()}
           </div>
 
           <div class="form-group">
@@ -1760,10 +2210,11 @@
       });
     }
 
-    function sendWhatsAppOrder() {
-      if (state.cart.length === 0) return;
+    async function sendWhatsAppOrder() {
+      if (state.cart.length === 0 || state.submittingOrder) return;
 
       const errEl = document.getElementById('checkoutError');
+      const btn = document.getElementById('whatsappOrderBtn');
       const name = state.customerName.trim();
       const address = state.customerAddress.trim();
       const note = state.customerNote.trim();
@@ -1782,46 +2233,116 @@
         return;
       }
 
+      if (!state.paymentMethod) {
+        errEl.textContent = 'Por favor elige un método de pago.';
+        errEl.classList.add('visible');
+        return;
+      }
+
+      // Validar stock actualizado antes de registrar
+      for (const item of state.cart) {
+        const prod = state.productos.find((p) => p.id === item.id);
+        if (prod) {
+          const maxStock = getProductStock(prod);
+          if (!isProductAvailable(prod) || item.qty > maxStock) {
+            errEl.textContent = `"${item.nombre}" solo tiene ${maxStock} ${maxStock === 1 ? 'unidad disponible' : 'unidades disponibles'}. Ajusta tu bolsa.`;
+            errEl.classList.add('visible');
+            return;
+          }
+        }
+      }
+
       errEl.classList.remove('visible');
+      state.submittingOrder = true;
+      btn.disabled = true;
+      const originalBtnHtml = btn.innerHTML;
+      btn.textContent = 'Registrando pedido...';
 
       const { total } = getCartTotals();
-      const lines = [
-        '✨ *Nuevo Pedido - Esencia Colombiana* ✨',
-        '',
-        '*Productos:*'
-      ];
+      const itemsPayload = state.cart.map((item) => ({
+        id: item.id,
+        nombre: item.nombre,
+        cantidad: Number(item.qty),
+        precio: Math.round(Number(item.precio)),
+        subtotal: Math.round(Number(item.precio) * Number(item.qty))
+      }));
 
-      state.cart.forEach((item) => {
-        const subtotal = Number(item.precio) * item.qty;
-        lines.push(`• ${item.nombre} x${item.qty} — ${formatCOP(item.precio)} c/u (Subtotal: ${formatCOP(subtotal)})`);
-      });
+      try {
+        const { error: insertErr } = await sb
+          .from('ventas')
+          .insert([{
+            cliente: name,
+            entrega: state.deliveryType,
+            direccion: state.deliveryType === 'Domicilio' ? address : null,
+            metodo_pago: state.paymentMethod,
+            nota: note || null,
+            items: itemsPayload,
+            total: Math.round(total),
+            estado: 'Pendiente'
+          }]);
 
-      lines.push('');
-      lines.push(`*Total:* ${formatCOP(total)} COP`);
-      lines.push(`*Entrega:* ${state.deliveryType}`);
-      lines.push(`*Cliente:* ${name}`);
+        if (insertErr) throw insertErr;
 
-      if (state.deliveryType === 'Domicilio') {
-        lines.push(`*Dirección:* ${address}`);
+        const lines = [
+          '✨ *Nuevo Pedido - Esencia Colombiana* ✨',
+          '',
+          '*Productos:*'
+        ];
+
+        itemsPayload.forEach((item) => {
+          lines.push(`• ${item.nombre} x${item.cantidad} — ${formatCOP(item.precio)} c/u (Subtotal: ${formatCOP(item.subtotal)})`);
+        });
+
+        lines.push('');
+        lines.push(`*Total:* ${formatCOP(total)} COP`);
+        lines.push(`*Entrega:* ${state.deliveryType}`);
+        lines.push(`*Método de pago:* ${state.paymentMethod}`);
+        lines.push(`*Cliente:* ${name}`);
+
+        if (state.deliveryType === 'Domicilio') {
+          lines.push(`*Dirección:* ${address}`);
+        }
+        if (note) {
+          lines.push(`*Nota:* ${note}`);
+        }
+
+        lines.push('');
+        lines.push('¡Hola! Quedo atenta para confirmar disponibilidad y pago.');
+
+        const message = lines.join('\n');
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        state.cart = [];
+        saveCart();
+        updateCartUI();
+        renderCatalog();
+        closeCartModal();
+        showToast('¡Pedido registrado! Abriendo WhatsApp...');
+
+        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          window.location.href = waUrl;
+        }
+      } catch (err) {
+        console.error('Error al registrar venta:', err);
+        errEl.textContent = 'No se pudo registrar el pedido: ' + (err.message || 'intenta de nuevo.');
+        errEl.classList.add('visible');
+      } finally {
+        state.submittingOrder = false;
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHtml;
       }
-      if (note) {
-        lines.push(`*Nota:* ${note}`);
-      }
-
-      lines.push('');
-      lines.push('¡Hola! Quedo atenta para confirmar disponibilidad y pago.');
-
-      const message = lines.join('\n');
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     // =========================================================
-    // PANEL DE ADMINISTRADOR OCULTO
+    // PANEL DE ADMINISTRADOR OCULTO (PRODUCTOS + VENTAS)
     // =========================================================
     function openAdminModal() {
       renderAdminPanel();
       document.getElementById('adminModal').classList.add('open');
+      if (state.adminUnlocked && state.adminTab === 'ventas') {
+        fetchVentas();
+      }
     }
 
     function closeAdminModal() {
@@ -1835,7 +2356,7 @@
         body.innerHTML = `
           <div class="pin-box">
             <h3 style="margin:0 0 6px;">Acceso de Administración</h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Ingresa el PIN para gestionar los productos del catálogo.</p>
+            <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Ingresa el PIN para gestionar productos y ventas.</p>
             <input id="adminPinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" />
             <div id="pinError" class="error-msg" style="margin-bottom:10px;">PIN incorrecto. Intenta de nuevo.</div>
             <button type="button" id="unlockAdminBtn" class="btn-primary">Entrar</button>
@@ -1849,6 +2370,7 @@
           if (input.value.trim() === ADMIN_PIN) {
             state.adminUnlocked = true;
             sessionStorage.setItem('ec_admin_unlocked', '1');
+            fetchVentas();
             renderAdminPanel();
           } else {
             document.getElementById('pinError').classList.add('visible');
@@ -1865,6 +2387,30 @@
         return;
       }
 
+      const pendingCount = state.ventas.filter((v) => v.estado === 'Pendiente').length;
+
+      const topBarHtml = `
+        <div class="admin-top-bar">
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn ${state.adminTab === 'productos' ? 'active' : ''}" data-admin-tab="productos">
+              Productos
+            </button>
+            <button type="button" class="admin-tab-btn ${state.adminTab === 'ventas' ? 'active' : ''}" data-admin-tab="ventas">
+              <span>Ventas</span>
+              ${pendingCount > 0 ? `<span class="tab-badge">${pendingCount}</span>` : ''}
+            </button>
+          </div>
+          <button type="button" id="lockAdminBtn" class="btn-mini">Bloquear</button>
+        </div>
+      `;
+
+      if (state.adminTab === 'ventas') {
+        body.innerHTML = topBarHtml + renderVentasTabHtml();
+        bindAdminCommonEvents();
+        return;
+      }
+
+      // Pestaña Productos
       const editingProduct = state.editingId
         ? state.productos.find((p) => p.id === state.editingId)
         : null;
@@ -1878,10 +2424,11 @@
       `).join('');
 
       body.innerHTML = `
+        ${topBarHtml}
+
         <div class="form-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="margin-bottom:10px;">
             <strong style="font-size:0.96rem;">${editingProduct ? 'Editar producto' : 'Nuevo producto'}</strong>
-            <button type="button" id="lockAdminBtn" class="btn-mini">Bloquear</button>
           </div>
 
           <form id="adminProductForm">
@@ -1897,9 +2444,14 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="prodCategoria">Categoría *</label>
-                <select id="prodCategoria" class="form-control" required>${catOptions}</select>
+                <label class="form-label" for="prodStock">Stock (unidades) *</label>
+                <input id="prodStock" class="form-control" type="number" inputmode="numeric" min="0" step="1" required placeholder="1" value="${editingProduct ? getProductStock(editingProduct) : 1}" />
               </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodCategoria">Categoría *</label>
+              <select id="prodCategoria" class="form-control" required>${catOptions}</select>
             </div>
 
             <div class="form-group">
@@ -1953,12 +2505,7 @@
         <div id="adminListContainer" class="admin-list"></div>
       `;
 
-      document.getElementById('lockAdminBtn').addEventListener('click', () => {
-        state.adminUnlocked = false;
-        sessionStorage.removeItem('ec_admin_unlocked');
-        resetAdminFormState();
-        renderAdminPanel();
-      });
+      bindAdminCommonEvents();
 
       document.getElementById('prodFotoInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1996,6 +2543,156 @@
       renderAdminList();
     }
 
+    function bindAdminCommonEvents() {
+      const lockBtn = document.getElementById('lockAdminBtn');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', () => {
+          state.adminUnlocked = false;
+          sessionStorage.removeItem('ec_admin_unlocked');
+          resetAdminFormState();
+          renderAdminPanel();
+        });
+      }
+    }
+
+    function renderVentasTabHtml() {
+      if (state.ventasLoading && state.ventas.length === 0) {
+        return `<div class="state-box"><h3>Cargando ventas...</h3><p>Consultando historial de pedidos.</p></div>`;
+      }
+
+      if (state.ventasError) {
+        return `
+          <div class="state-box">
+            <h3>No se pudieron cargar las ventas</h3>
+            <p>${escapeHtml(state.ventasError)}</p>
+            <button type="button" class="btn-outline" id="retryVentasBtn">Reintentar</button>
+          </div>
+        `;
+      }
+
+      const todayKey = getColombiaDateKey();
+      const monthKey = todayKey.slice(0, 7);
+
+      let totalHoy = 0;
+      let countHoy = 0;
+      let totalMes = 0;
+      let countMes = 0;
+
+      state.ventas.forEach((v) => {
+        if (v.estado !== 'Pagado') return;
+        const saleDateKey = getColombiaDateKey(v.created_at);
+        const amount = Number(v.total) || 0;
+        if (saleDateKey === todayKey) {
+          totalHoy += amount;
+          countHoy += 1;
+        }
+        if (saleDateKey.slice(0, 7) === monthKey) {
+          totalMes += amount;
+          countMes += 1;
+        }
+      });
+
+      const filters = ['Todas', 'Pendiente', 'Pagado', 'Cancelado'];
+      const filterPills = filters.map((f) => `
+        <button
+          type="button"
+          class="cat-pill ${state.ventasFilter === f ? 'active' : ''}"
+          data-venta-filter="${escapeHtml(f)}"
+        >${escapeHtml(f)}</button>
+      `).join('');
+
+      const filteredVentas = state.ventas.filter((v) =>
+        state.ventasFilter === 'Todas' || v.estado === state.ventasFilter
+      );
+
+      let listHtml = '';
+      if (filteredVentas.length === 0) {
+        listHtml = `
+          <div class="state-box" style="padding:26px;">
+            <h3>Sin pedidos ${state.ventasFilter !== 'Todas' ? `en "${state.ventasFilter}"` : ''}</h3>
+            <p>Cuando un cliente haga un pedido por WhatsApp aparecerá aquí.</p>
+          </div>
+        `;
+      } else {
+        listHtml = filteredVentas.map((v) => {
+          const items = Array.isArray(v.items)
+            ? v.items
+            : (typeof v.items === 'string' ? (() => { try { return JSON.parse(v.items); } catch { return []; } })() : []);
+
+          const statusClass = (v.estado || 'Pendiente').toLowerCase();
+          const isPending = v.estado === 'Pendiente';
+          const isBusy = state.processingSaleId === v.id;
+
+          const itemsRows = items.map((it) => `
+            <div class="sale-item-line">
+              <span>${escapeHtml(it.nombre)} x${Number(it.cantidad) || 1}</span>
+              <strong>${formatCOP(it.subtotal)}</strong>
+            </div>
+          `).join('');
+
+          return `
+            <article class="sale-card">
+              <div class="sale-head">
+                <div>
+                  <div class="sale-customer">${escapeHtml(v.cliente)}</div>
+                  <div class="sale-date">#${v.id} · ${escapeHtml(formatDateCO(v.created_at))}</div>
+                </div>
+                <span class="sale-status ${escapeHtml(statusClass)}">${escapeHtml(v.estado)}</span>
+              </div>
+
+              <div class="sale-details">
+                <div><strong>Entrega:</strong> ${escapeHtml(v.entrega)}${v.direccion ? ` — ${escapeHtml(v.direccion)}` : ''}</div>
+                <div><strong>Pago:</strong> ${escapeHtml(v.metodo_pago)}</div>
+                ${v.nota ? `<div><strong>Nota:</strong> ${escapeHtml(v.nota)}</div>` : ''}
+              </div>
+
+              <div class="sale-items-box">
+                ${itemsRows || '<div class="sale-item-line"><span>Sin detalle de productos</span></div>'}
+              </div>
+
+              <div class="sale-foot">
+                <div class="sale-total">Total: ${formatCOP(v.total)}</div>
+                ${isPending ? `
+                  <div class="sale-actions">
+                    <button type="button" class="btn-confirm-pay" data-confirm-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                      ${isBusy ? 'Procesando...' : 'Confirmar pago'}
+                    </button>
+                    <button type="button" class="btn-cancel-sale" data-cancel-sale="${v.id}" ${isBusy ? 'disabled' : ''}>
+                      Cancelar
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      return `
+        <div class="sales-summary-grid">
+          <div class="summary-card">
+            <div class="summary-card-label">Total vendido hoy</div>
+            <div class="summary-card-val">${formatCOP(totalHoy)}</div>
+            <div class="summary-card-sub">${countHoy} ${countHoy === 1 ? 'pago confirmado' : 'pagos confirmados'}</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Vendido este mes</div>
+            <div class="summary-card-val">${formatCOP(totalMes)}</div>
+            <div class="summary-card-sub">${countMes} ${countMes === 1 ? 'pago confirmado' : 'pagos confirmados'}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:0.92rem;">Pedidos (${filteredVentas.length})</strong>
+          <button type="button" class="btn-mini" id="refreshVentasBtn">Actualizar</button>
+        </div>
+
+        <div class="sales-filter-bar">${filterPills}</div>
+
+        <div>${listHtml}</div>
+      `;
+    }
+
     function resetAdminFormState() {
       state.editingId = null;
       state.pendingFile = null;
@@ -2018,6 +2715,7 @@
 
       listEl.innerHTML = filtered.map((p) => {
         const disp = p.disponible !== false;
+        const stock = getProductStock(p);
         return `
           <div class="admin-row">
             <div class="admin-thumb">
@@ -2028,7 +2726,7 @@
             </div>
             <div class="admin-meta">
               <div class="admin-name">${escapeHtml(p.nombre)}</div>
-              <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)}</div>
+              <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)} · Stock: <strong>${stock}</strong></div>
             </div>
             <div class="admin-actions">
               <label class="switch" title="${disp ? 'Disponible' : 'No disponible'}">
@@ -2053,11 +2751,13 @@
       const nombre = document.getElementById('prodNombre').value.trim();
       const precioRaw = document.getElementById('prodPrecio').value.trim();
       const precio = Math.round(Number(precioRaw));
+      const stockRaw = document.getElementById('prodStock').value.trim();
+      const stock = Math.max(0, Math.floor(Number(stockRaw)));
       const categoria = document.getElementById('prodCategoria').value;
       const disponible = document.getElementById('prodDisponible').checked;
 
-      if (!nombre || !Number.isFinite(precio) || precio < 0) {
-        errEl.textContent = 'Verifica el nombre y un precio válido en COP.';
+      if (!nombre || !Number.isFinite(precio) || precio < 0 || !Number.isFinite(stock)) {
+        errEl.textContent = 'Verifica el nombre, un precio válido en COP y el stock.';
         errEl.classList.add('visible');
         return;
       }
@@ -2095,6 +2795,7 @@
         const payload = {
           nombre,
           precio,
+          stock,
           categoria,
           imagen_url: imagenUrl || null,
           disponible
@@ -2176,6 +2877,104 @@
       renderAdminPanel();
     }
 
+    async function confirmSalePayment(saleId) {
+      if (state.processingSaleId) return;
+      const venta = state.ventas.find((v) => v.id === saleId);
+      if (!venta || venta.estado !== 'Pendiente') return;
+
+      if (!confirm(`¿Confirmar el pago de ${venta.cliente} por ${formatCOP(venta.total)} y descontar del stock?`)) {
+        return;
+      }
+
+      state.processingSaleId = saleId;
+      renderAdminPanel();
+
+      try {
+        const { data: updatedSale, error: saleErr } = await sb
+          .from('ventas')
+          .update({ estado: 'Pagado' })
+          .eq('id', saleId)
+          .eq('estado', 'Pendiente')
+          .select();
+
+        if (saleErr) throw saleErr;
+        if (!updatedSale || updatedSale.length === 0) {
+          showToast('Este pedido ya había sido procesado');
+          await fetchVentas();
+          return;
+        }
+
+        const items = Array.isArray(venta.items)
+          ? venta.items
+          : (typeof venta.items === 'string' ? (() => { try { return JSON.parse(venta.items); } catch { return []; } })() : []);
+
+        for (const item of items) {
+          if (!item || !item.id) continue;
+          const soldQty = Math.max(0, Math.floor(Number(item.cantidad) || 0));
+          if (soldQty <= 0) continue;
+
+          const { data: prodData, error: prodErr } = await sb
+            .from('productos')
+            .select('id, stock, disponible')
+            .eq('id', item.id)
+            .maybeSingle();
+
+          if (prodErr || !prodData) continue;
+
+          const currentStock = getProductStock(prodData);
+          const newStock = Math.max(0, currentStock - soldQty);
+          const prodUpdate = { stock: newStock };
+          if (newStock === 0) {
+            prodUpdate.disponible = false;
+          }
+
+          await sb
+            .from('productos')
+            .update(prodUpdate)
+            .eq('id', item.id);
+        }
+
+        showToast('Pago confirmado y stock actualizado');
+        await Promise.all([fetchProductos(), fetchVentas()]);
+      } catch (err) {
+        console.error('Error confirmando pago:', err);
+        showToast('Error al confirmar el pago');
+      } finally {
+        state.processingSaleId = null;
+        renderAdminPanel();
+      }
+    }
+
+    async function cancelSale(saleId) {
+      if (state.processingSaleId) return;
+      const venta = state.ventas.find((v) => v.id === saleId);
+      if (!venta || venta.estado !== 'Pendiente') return;
+
+      if (!confirm(`¿Seguro que deseas cancelar el pedido #${saleId} de ${venta.cliente}?`)) {
+        return;
+      }
+
+      state.processingSaleId = saleId;
+      renderAdminPanel();
+
+      try {
+        const { error } = await sb
+          .from('ventas')
+          .update({ estado: 'Cancelado' })
+          .eq('id', saleId);
+
+        if (error) throw error;
+        showToast('Pedido cancelado');
+        await fetchVentas();
+      } catch (err) {
+        console.error('Error cancelando venta:', err);
+        showToast('No se pudo cancelar el pedido');
+      } finally {
+        state.processingSaleId = null;
+        renderAdminPanel();
+      }
+    }
+
     // =========================================================
     // EVENTOS GLOBALES E INSTALACIÓN PWA
     // =========================================================
@@ -2250,6 +3049,12 @@
         if (delivBtn) {
           state.deliveryType = delivBtn.dataset.delivery;
           renderCartDrawer();
+          return;
+        }
+        const payBtn = e.target.closest('[data-payment]');
+        if (payBtn) {
+          state.paymentMethod = payBtn.dataset.payment;
+          renderCartDrawer();
         }
       });
 
@@ -2271,6 +3076,41 @@
       document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
 
       document.getElementById('adminBody').addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-admin-tab]');
+        if (tabBtn) {
+          state.adminTab = tabBtn.dataset.adminTab;
+          if (state.adminTab === 'ventas') {
+            fetchVentas();
+          } else {
+            renderAdminPanel();
+          }
+          return;
+        }
+
+        if (e.target.closest('#refreshVentasBtn') || e.target.closest('#retryVentasBtn')) {
+          fetchVentas();
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-venta-filter]');
+        if (filterBtn) {
+          state.ventasFilter = filterBtn.dataset.ventaFilter;
+          renderAdminPanel();
+          return;
+        }
+
+        const confirmBtn = e.target.closest('[data-confirm-sale]');
+        if (confirmBtn) {
+          confirmSalePayment(Number(confirmBtn.dataset.confirmSale));
+          return;
+        }
+
+        const cancelBtn = e.target.closest('[data-cancel-sale]');
+        if (cancelBtn) {
+          cancelSale(Number(cancelBtn.dataset.cancelSale));
+          return;
+        }
+
         const editBtn = e.target.closest('[data-edit-id]');
         if (editBtn) {
           const id = Number(editBtn.dataset.editId);

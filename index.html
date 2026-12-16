@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Esencia Colombiana | Joyería y Accesorios</title>
-  <meta name="description" content="Catálogo de joyería y accesorios Esencia Colombiana. Topos, ear cuff, pulseras, collares, candongas, brazaletes y más." />
+  <meta name="description" content="Catálogo de joyería y accesorios Esencia Colombiana. Pide fácil por WhatsApp." />
   <meta name="theme-color" content="#B8863B" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -445,7 +445,7 @@
       border-radius: 10px;
       background: var(--text);
       color: #FFF;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -461,6 +461,12 @@
 
     .btn-add.in-cart {
       background: var(--gold);
+    }
+
+    .btn-add.waitlist {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #DFC59B;
     }
 
     .btn-add:disabled {
@@ -621,7 +627,7 @@
 
     .drawer {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 92vh;
       background: var(--bg);
       border-radius: 22px 22px 0 0;
@@ -1055,22 +1061,9 @@
     }
 
     /* Panel Admin */
-    .pin-box {
-      max-width: 340px;
-      margin: 16px auto;
-      text-align: center;
-    }
-
-    .pin-input {
-      width: 100%;
-      height: 50px;
-      text-align: center;
-      font-size: 1.5rem;
-      letter-spacing: 0.4em;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin: 12px 0;
+    .login-box {
+      max-width: 360px;
+      margin: 10px auto;
     }
 
     .btn-primary {
@@ -1090,37 +1083,30 @@
       cursor: wait;
     }
 
-    .admin-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
     .admin-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: var(--surface-soft);
       padding: 4px;
       border-radius: 12px;
-      flex: 1;
+      margin-bottom: 12px;
     }
 
     .admin-tab-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 8px 10px;
+      padding: 8px 4px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .admin-tab-btn.active {
@@ -1132,17 +1118,38 @@
     .tab-badge {
       background: var(--gold);
       color: #FFF;
-      font-size: 0.68rem;
-      padding: 1px 6px;
+      font-size: 0.64rem;
+      padding: 1px 5px;
       border-radius: 999px;
       font-weight: 700;
+    }
+
+    .waitlist-alert-banner {
+      background: var(--warn-bg);
+      border: 1px solid #F0D29C;
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .waitlist-alert-banner strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text);
     }
 
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 0;
+      gap: 12px;
+      padding: 4px 0;
     }
 
     .switch {
@@ -1287,6 +1294,9 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px;
+    }
+
+    .admin-row-top {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1332,6 +1342,7 @@
     .stock-tag {
       display: inline-block;
       margin-top: 3px;
+      margin-right: 4px;
       padding: 2px 7px;
       border-radius: 999px;
       font-size: 0.66rem;
@@ -1346,6 +1357,12 @@
     .stock-tag.out {
       background: var(--no-bg);
       color: var(--no-text);
+    }
+
+    .stock-tag.wait {
+      background: var(--info-bg);
+      color: var(--info-text);
+      cursor: pointer;
     }
 
     .admin-actions {
@@ -1371,7 +1388,44 @@
       background: #FFF6F6;
     }
 
-    /* Pestaña Ventas en Admin */
+    /* Lista de espera / Por reponer */
+    .waitlist-card {
+      background: var(--surface);
+      border: 1px solid #E4D0AF;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .waitlist-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .waitlist-items {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .waitlist-entry {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    /* Pestaña Ventas y Visitas en Admin */
     .sales-summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1473,6 +1527,50 @@
     .method-item strong {
       color: var(--text);
       white-space: nowrap;
+    }
+
+    .funnel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      background: var(--bg);
+      border-radius: 9px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+
+    .funnel-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .rank-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .rank-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .sales-toolbar {
@@ -1684,13 +1782,15 @@
 
     /* Modales secundarios */
     .preview-dialog {
-      max-width: 420px;
+      max-width: 440px;
       width: 92%;
       background: var(--surface);
       border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
       margin: auto;
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     /* Toast */
@@ -1745,7 +1845,7 @@
 
       <div class="search-box">
         <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" class="search-input" type="search" placeholder="Buscar por nombre (ej: topos, collar, ear cuff)..." autocomplete="off" />
+        <input id="searchInput" class="search-input" type="search" placeholder="Buscar por nombre..." autocomplete="off" />
         <button type="button" id="searchClear" class="search-clear" aria-label="Limpiar búsqueda">&times;</button>
       </div>
 
@@ -1781,15 +1881,26 @@
     </button>
   </div>
 
-  <!-- Modal Detalle de Producto (Galería, Material, Descripción) -->
+  <!-- Modal Detalle de Producto -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="drawer">
       <div class="drawer-header">
-        <h2 id="detailTitle" class="drawer-title">Detalle de la joya</h2>
+        <h2 id="detailTitle" class="drawer-title">Detalle del producto</h2>
         <button type="button" class="btn-close" id="closeDetailBtn" aria-label="Cerrar">&times;</button>
       </div>
       <div class="drawer-body" id="detailBody"></div>
       <div class="drawer-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- Modal Lista de espera (Cliente) -->
+  <div id="waitlistModal" class="modal-backdrop high-z" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle">
+    <div class="preview-dialog" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 id="waitlistTitle" style="margin:0;font-size:1.05rem;">Avísame cuando vuelva</h3>
+        <button type="button" class="btn-close" id="closeWaitlistBtn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="waitlistBody"></div>
     </div>
   </div>
 
@@ -1821,18 +1932,21 @@
     <div class="drawer">
       <div class="drawer-header">
         <h2 id="adminTitle" class="drawer-title">Panel Administrador</h2>
-        <button type="button" class="btn-close" id="closeAdminBtn" aria-label="Cerrar">&times;</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="adminLogoutBtn" class="btn-mini" style="display:none;">Cerrar sesión</button>
+          <button type="button" class="btn-close" id="closeAdminBtn" aria-label="Cerrar">&times;</button>
+        </div>
       </div>
 
       <div class="drawer-body" id="adminBody"></div>
     </div>
   </div>
 
-  <!-- Submodal Admin para "Por cobrar" y "Registrar abono" -->
+  <!-- Submodal Admin (Por cobrar / Abono / Renombrar categoría / Avisar lista de espera) -->
   <div id="saleActionModal" class="modal-backdrop high-z" role="dialog" aria-modal="true" aria-labelledby="saleActionTitle">
     <div class="preview-dialog" style="padding:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 id="saleActionTitle" style="margin:0;font-size:1.05rem;">Acción sobre pedido</h3>
+        <h3 id="saleActionTitle" style="margin:0;font-size:1.05rem;">Acción</h3>
         <button type="button" class="btn-close" id="closeSaleActionBtn" aria-label="Cerrar">&times;</button>
       </div>
       <div id="saleActionBody"></div>
@@ -1861,9 +1975,8 @@
 
   <script>
     // =========================================================
-    // CONFIGURACIÓN PRINCIPAL (Editable)
+    // CONFIGURACIÓN PRINCIPAL
     // =========================================================
-    const ADMIN_PIN = '2026';
     const WHATSAPP_NUMBER = '573114819919';
 
     const METODOS_PAGO = [
@@ -1879,11 +1992,7 @@
       'Bancolombia / Bre-B'
     ];
 
-    const SUPABASE_URL = 'https://rxbgxpmbvqbimmokbcyg.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_A9GVZuOOjC0UCJTy2w6Uww_lNz982rE';
-    const STORAGE_BUCKET = 'fotos-catalogo';
-
-    const CATEGORIAS = [
+    const FALLBACK_CATEGORIAS = [
       'Topos',
       'Ear cuff',
       'Pulsera',
@@ -1893,6 +2002,10 @@
       'Shein'
     ];
 
+    const SUPABASE_URL = 'https://rxbgxpmbvqbimmokbcyg.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_A9GVZuOOjC0UCJTy2w6Uww_lNz982rE';
+    const STORAGE_BUCKET = 'fotos-catalogo';
+
     // Inicializar Supabase JS v2
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1901,6 +2014,8 @@
     // =========================================================
     const state = {
       productos: [],
+      categorias: FALLBACK_CATEGORIAS.map((nombre, idx) => ({ id: null, nombre, orden: idx + 1 })),
+      ocultarAgotados: false,
       loading: true,
       error: null,
       search: '',
@@ -1914,19 +2029,25 @@
       customerAddress: '',
       customerNote: '',
       submittingOrder: false,
-      adminUnlocked: sessionStorage.getItem('ec_admin_unlocked') === '1',
-      adminTab: 'productos', // 'productos' | 'ventas'
+      adminSession: null,
+      adminTab: 'productos', // 'productos' | 'ventas' | 'visitas' | 'categorias'
       editingId: null,
       adminSearch: '',
-      adminPhotos: [],       // [{ kind: 'url', url } | { kind: 'file', file, previewUrl }]
-      removedSavedUrls: [],  // URLs existentes eliminadas para borrar del Storage
+      adminPhotos: [],
+      removedSavedUrls: [],
       savingProduct: false,
+      listaEspera: [],
+      waitlistLoading: false,
+      expandedWaitlistProds: new Set(),
       ventas: [],
       ventasLoading: false,
       ventasError: null,
       ventasFilter: 'Todos',
       ventasMonth: 'ALL',
-      processingSaleId: null
+      processingSaleId: null,
+      visitas: [],
+      visitasLoading: false,
+      visitasError: null
     };
 
     // =========================================================
@@ -1980,6 +2101,27 @@
       }).format(d);
     }
 
+    function getLast7DaysKeys() {
+      const keys = new Set();
+      const now = Date.now();
+      for (let i = 0; i < 7; i += 1) {
+        keys.add(getColombiaDateKey(now - i * 86400000));
+      }
+      return keys;
+    }
+
+    function getDaysAgoText(isoDate) {
+      if (!isoDate) return '';
+      const todayKey = getColombiaDateKey();
+      const itemKey = getColombiaDateKey(isoDate);
+      const [ty, tm, td] = todayKey.split('-').map(Number);
+      const [iy, im, id] = itemKey.split('-').map(Number);
+      const diffDays = Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / 86400000);
+      if (diffDays <= 0) return 'hoy';
+      if (diffDays === 1) return 'hace 1 día';
+      return `hace ${diffDays} días`;
+    }
+
     function formatDateCO(isoString) {
       try {
         return new Intl.DateTimeFormat('es-CO', {
@@ -1992,6 +2134,18 @@
         }).format(new Date(isoString));
       } catch {
         return isoString || '';
+      }
+    }
+
+    function formatShortDayCO(isoString) {
+      try {
+        return new Intl.DateTimeFormat('es-CO', {
+          timeZone: 'America/Bogota',
+          day: '2-digit',
+          month: 'short'
+        }).format(new Date(isoString));
+      } catch {
+        return '';
       }
     }
 
@@ -2039,6 +2193,21 @@
       return [];
     }
 
+    function normalizeWhatsAppContact(contacto) {
+      if (!contacto) return null;
+      const trimmed = String(contacto).trim();
+      if (trimmed.includes('@')) return null;
+      const digits = trimmed.replace(/\D/g, '');
+      if (digits.length === 10) return '57' + digits;
+      if (digits.length === 12 && digits.startsWith('57')) return digits;
+      if (digits.length >= 10 && digits.length <= 15) return digits;
+      return null;
+    }
+
+    function getStoreUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -2064,20 +2233,35 @@
       } catch {}
     }
 
+    function getVisitorId() {
+      try {
+        let vid = localStorage.getItem('ec_visitor_id');
+        if (!vid) {
+          vid = (window.crypto && typeof window.crypto.randomUUID === 'function')
+            ? window.crypto.randomUUID()
+            : 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem('ec_visitor_id', vid);
+        }
+        return vid;
+      } catch {
+        return 'v_anon';
+      }
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
     }
 
     function placeholderSVG(size = 34) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="21" x2="8" y2="9"/><line x1="12" y1="21" x2="16" y2="9"/></svg>`;
     }
 
-    // Genera un ícono PNG 180x180 para iOS Safari (apple-touch-icon)
+    // Genera ícono PNG 180x180 para iOS Safari
     function generateAppleTouchIcon() {
       try {
         const canvas = document.createElement('canvas');
@@ -2088,7 +2272,6 @@
 
         ctx.fillStyle = '#1F1A17';
         ctx.fillRect(0, 0, 180, 180);
-
         ctx.strokeStyle = '#C99A49';
         ctx.lineWidth = 4;
         ctx.strokeRect(14, 14, 152, 152);
@@ -2179,7 +2362,6 @@
       });
     }
 
-    // Extraer ruta del archivo en el bucket fotos-catalogo y borrarlo de Storage
     function extractStoragePath(publicUrl) {
       if (!publicUrl || typeof publicUrl !== 'string') return null;
       const marker = `/object/public/${STORAGE_BUCKET}/`;
@@ -2195,22 +2377,77 @@
 
     async function deleteStorageUrls(urls) {
       if (!Array.isArray(urls) || urls.length === 0) return;
-      const paths = urls
-        .map(extractStoragePath)
-        .filter((p) => Boolean(p));
+      const paths = urls.map(extractStoragePath).filter(Boolean);
       if (paths.length === 0) return;
-
       try {
-        const { error } = await sb.storage.from(STORAGE_BUCKET).remove(paths);
-        if (error) console.warn('Aviso al borrar fotos del bucket:', error);
+        await sb.storage.from(STORAGE_BUCKET).remove(paths);
       } catch (err) {
         console.warn('Error borrando archivos de Storage:', err);
       }
     }
 
     // =========================================================
+    // ANALÍTICA DE VISITAS (public.visitas)
+    // =========================================================
+    async function trackVisit(tipo, producto = null) {
+      if (state.adminSession) return; // No contar cuando el admin tiene sesión abierta
+      try {
+        if (tipo === 'vista_tienda') {
+          if (sessionStorage.getItem('ec_visit_recorded') === '1') return;
+          sessionStorage.setItem('ec_visit_recorded', '1');
+        }
+        const payload = {
+          visitor_id: getVisitorId(),
+          tipo,
+          producto_id: producto ? producto.id : null,
+          producto_nombre: producto ? producto.nombre : null
+        };
+        await sb.from('visitas').insert([payload]);
+      } catch (err) {
+        console.warn('Analítica omitida:', err);
+      }
+    }
+
+    // =========================================================
     // CARGA DE DATOS DESDE SUPABASE
     // =========================================================
+    async function fetchTiendaConfig() {
+      const { data, error } = await sb
+        .from('configuracion_tienda')
+        .select('ocultar_agotados')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (!error && data) {
+        state.ocultarAgotados = data.ocultar_agotados === true;
+      }
+      renderCatalog();
+    }
+
+    async function fetchCategorias() {
+      const { data, error } = await sb
+        .from('categorias')
+        .select('*')
+        .order('orden', { ascending: true })
+        .order('nombre', { ascending: true });
+
+      if (!error && Array.isArray(data) && data.length > 0) {
+        state.categorias = data;
+      } else if (error) {
+        console.warn('No se pudo leer public.categorias, usando respaldo:', error);
+      }
+
+      if (
+        state.category !== 'Todas' &&
+        !state.categorias.some((c) => c.nombre === state.category)
+      ) {
+        state.category = 'Todas';
+      }
+
+      renderCategoryBar();
+      renderCatalog();
+    }
+
     function syncCartWithCatalog() {
       if (state.productos.length === 0 || state.cart.length === 0) return;
 
@@ -2279,17 +2516,35 @@
       }
       if (
         document.getElementById('adminModal').classList.contains('open') &&
-        state.adminUnlocked &&
+        state.adminSession &&
         state.adminTab === 'productos'
       ) {
         renderAdminList();
       }
     }
 
+    async function fetchListaEspera() {
+      if (!state.adminSession) return;
+      state.waitlistLoading = true;
+      const { data, error } = await sb
+        .from('lista_espera')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      state.waitlistLoading = false;
+      if (!error && Array.isArray(data)) {
+        state.listaEspera = data;
+      }
+      if (document.getElementById('adminModal').classList.contains('open') && state.adminSession) {
+        renderAdminPanel();
+      }
+    }
+
     async function fetchVentas() {
+      if (!state.adminSession) return;
       state.ventasLoading = true;
       state.ventasError = null;
-      if (state.adminUnlocked && state.adminTab === 'ventas') {
+      if (state.adminTab === 'ventas') {
         renderAdminPanel();
       }
 
@@ -2309,19 +2564,53 @@
 
       if (
         document.getElementById('adminModal').classList.contains('open') &&
-        state.adminUnlocked &&
+        state.adminSession &&
         state.adminTab === 'ventas'
       ) {
         renderAdminPanel();
       }
     }
 
+    async function fetchVisitas() {
+      if (!state.adminSession) return;
+      state.visitasLoading = true;
+      state.visitasError = null;
+      if (state.adminTab === 'visitas') {
+        renderAdminPanel();
+      }
+
+      // Traer al menos últimos 35 días para cubrir el mes actual y los últimos 7 días
+      const sinceIso = new Date(Date.now() - 36 * 86400000).toISOString();
+      const { data, error } = await sb
+        .from('visitas')
+        .select('*')
+        .gte('created_at', sinceIso)
+        .order('created_at', { ascending: false });
+
+      state.visitasLoading = false;
+
+      if (error) {
+        console.error('Error cargando visitas:', error);
+        state.visitasError = 'No se pudieron cargar las visitas. Verifica la tabla public.visitas.';
+      } else {
+        state.visitas = data || [];
+      }
+
+      if (
+        document.getElementById('adminModal').classList.contains('open') &&
+        state.adminSession &&
+        state.adminTab === 'visitas'
+      ) {
+        renderAdminPanel();
+      }
+    }
+
     // =========================================================
-    // RENDERIZADO DEL CATÁLOGO CLIENTE Y MODAL DE DETALLE
+    // RENDERIZADO DEL CATÁLOGO CLIENTE Y DETALLE
     // =========================================================
     function renderCategoryBar() {
       const bar = document.getElementById('categoryBar');
-      const cats = ['Todas', ...CATEGORIAS];
+      const cats = ['Todas', ...state.categorias.map((c) => c.nombre)];
       bar.innerHTML = cats.map((cat) => `
         <button
           type="button"
@@ -2334,6 +2623,7 @@
     function getFilteredProducts() {
       const q = state.search.trim().toLowerCase();
       return state.productos.filter((p) => {
+        if (state.ocultarAgotados && !isProductAvailable(p)) return false;
         const matchCat = state.category === 'Todas' || p.categoria === state.category;
         const matchName = !q || (p.nombre || '').toLowerCase().includes(q);
         return matchCat && matchName;
@@ -2404,13 +2694,27 @@
         const coverImg = imgs[0] || '';
         const atMaxStock = inCartItem && inCartItem.qty >= stock;
 
-        let buttonLabel = 'Agregar al pedido';
+        let actionHtml = '';
         if (!disponible) {
-          buttonLabel = 'No disponible';
-        } else if (atMaxStock) {
-          buttonLabel = `Máx. en bolsa (${inCartItem.qty})`;
-        } else if (inCartItem) {
-          buttonLabel = `Agregar otra (${inCartItem.qty})`;
+          actionHtml = `
+            <button type="button" class="btn-add waitlist" data-waitlist-id="${p.id}">
+              Avísame cuando vuelva
+            </button>
+          `;
+        } else {
+          const btnLabel = atMaxStock
+            ? `Máx. en bolsa (${inCartItem.qty})`
+            : (inCartItem ? `Agregar otra (${inCartItem.qty})` : 'Agregar al pedido');
+          actionHtml = `
+            <button
+              type="button"
+              class="btn-add ${inCartItem ? 'in-cart' : ''}"
+              data-add-id="${p.id}"
+              ${atMaxStock ? 'disabled' : ''}
+            >
+              ${escapeHtml(btnLabel)}
+            </button>
+          `;
         }
 
         return `
@@ -2437,19 +2741,12 @@
                 <div class="product-cat">${escapeHtml(p.categoria)}</div>
                 <h2 class="product-name">${escapeHtml(p.nombre)}</h2>
                 <div class="product-price">${formatCOP(p.precio)}</div>
-                ${stock > 0 && p.disponible !== false
+                ${disponible
                   ? `<div class="product-stock ${stock <= 2 ? 'low' : ''}">${stock} ${stock === 1 ? 'unidad disponible' : 'unidades disponibles'}</div>`
                   : `<div class="product-stock">Sin unidades</div>`
                 }
               </div>
-              <button
-                type="button"
-                class="btn-add ${inCartItem ? 'in-cart' : ''}"
-                data-add-id="${p.id}"
-                ${(!disponible || atMaxStock) ? 'disabled' : ''}
-              >
-                ${escapeHtml(buttonLabel)}
-              </button>
+              ${actionHtml}
             </div>
           </article>
         `;
@@ -2459,6 +2756,10 @@
     }
 
     function openDetailModal(productId) {
+      const prod = state.productos.find((p) => p.id === productId);
+      if (prod) {
+        trackVisit('vista_producto', prod);
+      }
       state.detailProductId = productId;
       renderDetailModal(productId);
       document.getElementById('detailModal').classList.add('open');
@@ -2521,7 +2822,7 @@
 
       const materialHtml = p.material && p.material.trim() !== '' ? `
         <div class="detail-spec-box">
-          <div class="detail-spec-label">Material</div>
+          <div class="detail-spec-label">Material / Especificación</div>
           <div>${escapeHtml(p.material)}</div>
         </div>
       ` : '';
@@ -2555,33 +2856,39 @@
         </div>
       `;
 
-      let btnLabel = 'Agregar al pedido';
       if (!disponible) {
-        btnLabel = 'No disponible';
-      } else if (atMaxStock) {
-        btnLabel = `Máximo en bolsa (${inCartItem.qty})`;
-      } else if (inCartItem) {
-        btnLabel = `Agregar otra (${inCartItem.qty} en bolsa)`;
-      }
-
-      footer.innerHTML = `
-        <button
-          type="button"
-          id="detailAddBtn"
-          class="btn-primary"
-          style="background:${!disponible || atMaxStock ? '#D8D1C7' : (inCartItem ? 'var(--gold)' : 'var(--text)')};color:${!disponible || atMaxStock ? '#7C746B' : '#FFF'};cursor:${!disponible || atMaxStock ? 'not-allowed' : 'pointer'};"
-          ${(!disponible || atMaxStock) ? 'disabled' : ''}
-        >
-          ${escapeHtml(btnLabel)}
-        </button>
-      `;
-
-      const detailAddBtn = document.getElementById('detailAddBtn');
-      if (detailAddBtn && !detailAddBtn.disabled) {
-        detailAddBtn.addEventListener('click', () => {
-          addToCart(p.id);
-          renderDetailModal(p.id);
+        footer.innerHTML = `
+          <button type="button" id="detailWaitlistBtn" class="btn-primary" style="background:var(--gold-soft);color:var(--gold-dark);border:1px solid #DFC59B;">
+            Avísame cuando vuelva
+          </button>
+        `;
+        document.getElementById('detailWaitlistBtn').addEventListener('click', () => {
+          openWaitlistModal(p.id);
         });
+      } else {
+        const btnLabel = atMaxStock
+          ? `Máximo en bolsa (${inCartItem.qty})`
+          : (inCartItem ? `Agregar otra (${inCartItem.qty} en bolsa)` : 'Agregar al pedido');
+
+        footer.innerHTML = `
+          <button
+            type="button"
+            id="detailAddBtn"
+            class="btn-primary"
+            style="background:${atMaxStock ? '#D8D1C7' : (inCartItem ? 'var(--gold)' : 'var(--text)')};color:${atMaxStock ? '#7C746B' : '#FFF'};cursor:${atMaxStock ? 'not-allowed' : 'pointer'};"
+            ${atMaxStock ? 'disabled' : ''}
+          >
+            ${escapeHtml(btnLabel)}
+          </button>
+        `;
+
+        const detailAddBtn = document.getElementById('detailAddBtn');
+        if (detailAddBtn && !detailAddBtn.disabled) {
+          detailAddBtn.addEventListener('click', () => {
+            addToCart(p.id);
+            renderDetailModal(p.id);
+          });
+        }
       }
 
       const track = document.getElementById('detailGalleryTrack');
@@ -2606,6 +2913,92 @@
           });
         });
       }
+    }
+
+    // =========================================================
+    // LISTA DE ESPERA (CLIENTE)
+    // =========================================================
+    function openWaitlistModal(productId) {
+      const prod = state.productos.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const body = document.getElementById('waitlistBody');
+      body.innerHTML = `
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);">
+          Déjanos tus datos y te avisaremos apenas vuelva <strong>${escapeHtml(prod.nombre)}</strong>.
+        </p>
+
+        <form id="waitlistForm">
+          <div class="form-group">
+            <label class="form-label" for="wlNombre">Tu nombre *</label>
+            <input id="wlNombre" class="form-control" type="text" required placeholder="Ej: Camila Torres" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="wlContacto">WhatsApp (10 dígitos) o correo *</label>
+            <input id="wlContacto" class="form-control" type="text" required placeholder="Ej: 3114819919 o correo@ejemplo.com" />
+          </div>
+
+          <div id="waitlistError" class="error-msg" style="margin-bottom:10px;"></div>
+
+          <button type="submit" id="saveWaitlistBtn" class="btn-primary">Registrarme para aviso</button>
+        </form>
+      `;
+
+      document.getElementById('waitlistModal').classList.add('open');
+      setTimeout(() => document.getElementById('wlNombre').focus(), 100);
+
+      document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('waitlistError');
+        const submitBtn = document.getElementById('saveWaitlistBtn');
+        const nombre = document.getElementById('wlNombre').value.trim();
+        const contacto = document.getElementById('wlContacto').value.trim();
+
+        if (!nombre) {
+          errEl.textContent = 'Por favor escribe tu nombre.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto);
+        const digits = contacto.replace(/\D/g, '');
+        const isValidPhone = !contacto.includes('@') && (digits.length === 10 || (digits.length === 12 && digits.startsWith('57')));
+
+        if (!isEmail && !isValidPhone) {
+          errEl.textContent = 'Ingresa un WhatsApp de 10 dígitos (ej: 3114819919) o un correo válido.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        errEl.classList.remove('visible');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Guardando...';
+
+        try {
+          const { error } = await sb
+            .from('lista_espera')
+            .insert([{
+              producto_id: prod.id,
+              producto_nombre: prod.nombre,
+              cliente_nombre: nombre,
+              contacto,
+              notificado: false
+            }]);
+
+          if (error) throw error;
+
+          document.getElementById('waitlistModal').classList.remove('open');
+          showToast('¡Listo! Te avisaremos cuando vuelva.');
+        } catch (err) {
+          console.error('Error lista espera:', err);
+          errEl.textContent = 'No se pudo guardar: ' + (err.message || 'intenta de nuevo.');
+          errEl.classList.add('visible');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Registrarme para aviso';
+        }
+      });
     }
 
     // =========================================================
@@ -2640,6 +3033,7 @@
         });
       }
 
+      trackVisit('agregar_carrito', product);
       saveCart();
       updateCartUI();
       renderCatalog();
@@ -2920,6 +3314,8 @@
 
         if (insertErr) throw insertErr;
 
+        trackVisit('clic_whatsapp', null);
+
         const lines = [
           '✨ *Nuevo Pedido - Esencia Colombiana* ✨',
           '',
@@ -2975,18 +3371,139 @@
     }
 
     // =========================================================
-    // PANEL DE ADMINISTRADOR OCULTO (PRODUCTOS + VENTAS)
+    // PANEL DE ADMINISTRADOR CON SUPABASE AUTH
     // =========================================================
     function openAdminModal() {
       renderAdminPanel();
       document.getElementById('adminModal').classList.add('open');
-      if (state.adminUnlocked && state.adminTab === 'ventas') {
-        fetchVentas();
+      if (state.adminSession) {
+        fetchListaEspera();
+        if (state.adminTab === 'ventas') fetchVentas();
+        if (state.adminTab === 'visitas') fetchVisitas();
       }
     }
 
     function closeAdminModal() {
       document.getElementById('adminModal').classList.remove('open');
+    }
+
+    function getPendingWaitlistGrouped() {
+      const map = new Map();
+      state.listaEspera.forEach((row) => {
+        if (row.notificado) return;
+        const pid = row.producto_id;
+        const prod = state.productos.find((p) => p.id === pid);
+        if (!map.has(pid)) {
+          map.set(pid, {
+            producto_id: pid,
+            producto_nombre: prod ? prod.nombre : (row.producto_nombre || `Producto #${pid}`),
+            isOutOfStock: prod ? !isProductAvailable(prod) : true,
+            entries: [],
+            latestAt: row.created_at || ''
+          });
+        }
+        const group = map.get(pid);
+        group.entries.push(row);
+        if (row.created_at && row.created_at > group.latestAt) {
+          group.latestAt = row.created_at;
+        }
+      });
+
+      const list = Array.from(map.values());
+      // Ordenar de mayor cantidad de clientes en espera a menor, y por solicitud más reciente
+      list.sort((a, b) => {
+        if (b.entries.length !== a.entries.length) {
+          return b.entries.length - a.entries.length;
+        }
+        return String(b.latestAt).localeCompare(String(a.latestAt));
+      });
+      return list;
+    }
+
+    async function notifyWaitlistEntry(entryId, viaWhatsApp = true) {
+      const entry = state.listaEspera.find((e) => e.id === entryId);
+      if (!entry) return;
+
+      const prod = state.productos.find((p) => p.id === entry.producto_id);
+      const prodNombre = prod ? prod.nombre : (entry.producto_nombre || 'tu joya favorita');
+      const waPhone = normalizeWhatsAppContact(entry.contacto);
+
+      try {
+        const { error } = await sb
+          .from('lista_espera')
+          .update({ notificado: true })
+          .eq('id', entryId);
+
+        if (error) throw error;
+
+        entry.notificado = true;
+
+        if (viaWhatsApp && waPhone) {
+          const msg = [
+            `Hola ${entry.cliente_nombre} 😊✨`,
+            `¡Tenemos buenas noticias! Ya volvió a estar disponible *${prodNombre}* en *Esencia Colombiana*.`,
+            `Puedes verlo y hacer tu pedido aquí: ${getStoreUrl()} 💛`
+          ].join('\n');
+          const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+          if (!opened) window.location.href = waUrl;
+        } else if (viaWhatsApp && entry.contacto && entry.contacto.includes('@')) {
+          const subject = encodeURIComponent(`¡Ya volvió ${prodNombre}! - Esencia Colombiana`);
+          const body = encodeURIComponent(`Hola ${entry.cliente_nombre},\n\nYa volvió a estar disponible "${prodNombre}" en Esencia Colombiana.\nPuedes verlo aquí: ${getStoreUrl()}`);
+          window.open(`mailto:${entry.contacto}?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        showToast('Solicitud marcada como notificada');
+        renderAdminPanel();
+        if (document.getElementById('saleActionModal').classList.contains('open')) {
+          const listBox = document.getElementById('restockNotifyList');
+          if (listBox) {
+            const btn = listBox.querySelector(`[data-notify-wl-id="${entryId}"]`);
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = 'Avisado ✓';
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Error actualizando lista de espera:', err);
+        showToast('No se pudo actualizar la solicitud');
+      }
+    }
+
+    function openRestockNotifyModal(productNombre, entries) {
+      document.getElementById('saleActionTitle').textContent = 'Clientes en lista de espera';
+      const rowsHtml = entries.map((entry) => {
+        const waPhone = normalizeWhatsAppContact(entry.contacto);
+        const dateLabel = `${formatDateCO(entry.created_at)} (${getDaysAgoText(entry.created_at)})`;
+        return `
+          <div class="waitlist-entry" style="flex-direction:column;align-items:stretch;gap:6px;">
+            <div>
+              <strong>${escapeHtml(entry.cliente_nombre)}</strong> · ${escapeHtml(entry.contacto)}
+              <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(dateLabel)}</div>
+            </div>
+            <button
+              type="button"
+              class="btn-sale-act btn-sale-wa"
+              data-notify-wl-id="${entry.id}"
+              style="width:100%;"
+            >
+              ${waPhone ? 'Avisar por WhatsApp' : 'Avisar por correo / Marcar avisado'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('saleActionBody').innerHTML = `
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--text-muted);">
+          <strong>${escapeHtml(productNombre)}</strong> ya está disponible. Hay <strong>${entries.length}</strong> ${entries.length === 1 ? 'cliente esperando' : 'clientes esperando'}:
+        </p>
+        <div id="restockNotifyList" style="display:flex;flex-direction:column;gap:8px;">
+          ${rowsHtml}
+        </div>
+      `;
+
+      document.getElementById('saleActionModal').classList.add('open');
     }
 
     function renderAdminPhotosGrid() {
@@ -3015,65 +3532,116 @@
 
     function renderAdminPanel() {
       const body = document.getElementById('adminBody');
+      const logoutBtn = document.getElementById('adminLogoutBtn');
 
-      if (!state.adminUnlocked) {
+      if (!state.adminSession) {
+        logoutBtn.style.display = 'none';
         body.innerHTML = `
-          <div class="pin-box">
-            <h3 style="margin:0 0 6px;">Acceso de Administración</h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Ingresa el PIN para gestionar productos y ventas.</p>
-            <input id="adminPinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" />
-            <div id="pinError" class="error-msg" style="margin-bottom:10px;">PIN incorrecto. Intenta de nuevo.</div>
-            <button type="button" id="unlockAdminBtn" class="btn-primary">Entrar</button>
+          <div class="login-box">
+            <div class="form-card">
+              <h3 style="margin:0 0 4px;">Iniciar sesión</h3>
+              <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.84rem;">
+                Ingresa con tu cuenta de administrador de Esencia Colombiana.
+              </p>
+
+              <form id="adminLoginForm">
+                <div class="form-group">
+                  <label class="form-label" for="adminEmail">Correo electrónico *</label>
+                  <input id="adminEmail" class="form-control" type="email" autocomplete="email" required placeholder="admin@correo.com" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="adminPassword">Contraseña *</label>
+                  <input id="adminPassword" class="form-control" type="password" autocomplete="current-password" required placeholder="••••••••" />
+                </div>
+
+                <div id="loginError" class="error-msg" style="margin-bottom:10px;"></div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn-primary">Iniciar sesión</button>
+              </form>
+            </div>
           </div>
         `;
 
-        const input = document.getElementById('adminPinInput');
-        const btn = document.getElementById('unlockAdminBtn');
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById('loginError');
+          const btn = document.getElementById('loginSubmitBtn');
+          const email = document.getElementById('adminEmail').value.trim();
+          const password = document.getElementById('adminPassword').value;
 
-        const tryUnlock = () => {
-          if (input.value.trim() === ADMIN_PIN) {
-            state.adminUnlocked = true;
-            sessionStorage.setItem('ec_admin_unlocked', '1');
-            fetchVentas();
+          errEl.classList.remove('visible');
+          btn.disabled = true;
+          btn.textContent = 'Verificando...';
+
+          try {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            state.adminSession = data.session;
+            showToast('Sesión iniciada');
+            await Promise.all([fetchListaEspera(), fetchVentas(), fetchVisitas()]);
             renderAdminPanel();
-          } else {
-            document.getElementById('pinError').classList.add('visible');
-            input.value = '';
-            input.focus();
+          } catch (err) {
+            console.error('Error login:', err);
+            const msg = (err.message || '').toLowerCase().includes('invalid')
+              ? 'Correo o contraseña incorrectos.'
+              : (err.message || 'No se pudo iniciar sesión.');
+            errEl.textContent = msg;
+            errEl.classList.add('visible');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Iniciar sesión';
           }
-        };
-
-        btn.addEventListener('click', tryUnlock);
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') tryUnlock();
         });
-        setTimeout(() => input.focus(), 100);
+
+        setTimeout(() => {
+          const emailInput = document.getElementById('adminEmail');
+          if (emailInput) emailInput.focus();
+        }, 100);
         return;
       }
 
-      const activeBadgeCount = state.ventas.filter(
+      logoutBtn.style.display = 'inline-block';
+
+      const activeSalesBadge = state.ventas.filter(
         (v) => v.estado === 'Pendiente' || v.estado === 'Por cobrar'
       ).length;
 
-      const topBarHtml = `
-        <div class="admin-top-bar">
-          <div class="admin-tabs">
-            <button type="button" class="admin-tab-btn ${state.adminTab === 'productos' ? 'active' : ''}" data-admin-tab="productos">
-              Productos
-            </button>
-            <button type="button" class="admin-tab-btn ${state.adminTab === 'ventas' ? 'active' : ''}" data-admin-tab="ventas">
-              <span>Ventas</span>
-              ${activeBadgeCount > 0 ? `<span class="tab-badge">${activeBadgeCount}</span>` : ''}
-            </button>
+      const waitlistGroups = getPendingWaitlistGrouped();
+      const outOfStockGroups = waitlistGroups.filter((g) => g.isOutOfStock);
+      const totalWaitingClients = outOfStockGroups.reduce((sum, g) => sum + g.entries.length, 0);
+
+      const alertBannerHtml = totalWaitingClients > 0 ? `
+        <div class="waitlist-alert-banner">
+          <div>
+            <strong>${totalWaitingClients} ${totalWaitingClients === 1 ? 'cliente esperando reposición' : 'clientes esperando reposición'}</strong>
+            <span>En ${outOfStockGroups.length} ${outOfStockGroups.length === 1 ? 'producto agotado' : 'productos agotados'}</span>
           </div>
-          <button type="button" id="lockAdminBtn" class="btn-mini">Bloquear</button>
+          <button type="button" class="btn-mini" id="jumpToWaitlistBtn">Ver Por reponer</button>
+        </div>
+      ` : '';
+
+      const tabsHtml = `
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn ${state.adminTab === 'productos' ? 'active' : ''}" data-admin-tab="productos">
+            <span>Productos</span>
+            ${totalWaitingClients > 0 ? `<span class="tab-badge">${totalWaitingClients}</span>` : ''}
+          </button>
+          <button type="button" class="admin-tab-btn ${state.adminTab === 'ventas' ? 'active' : ''}" data-admin-tab="ventas">
+            <span>Ventas</span>
+            ${activeSalesBadge > 0 ? `<span class="tab-badge">${activeSalesBadge}</span>` : ''}
+          </button>
+          <button type="button" class="admin-tab-btn ${state.adminTab === 'visitas' ? 'active' : ''}" data-admin-tab="visitas">
+            Visitas
+          </button>
+          <button type="button" class="admin-tab-btn ${state.adminTab === 'categorias' ? 'active' : ''}" data-admin-tab="categorias">
+            Categorías
+          </button>
         </div>
       `;
 
       if (state.adminTab === 'ventas') {
-        body.innerHTML = topBarHtml + renderVentasTabHtml();
-        bindAdminCommonEvents();
-
+        body.innerHTML = tabsHtml + alertBannerHtml + renderVentasTabHtml();
         const monthSel = document.getElementById('ventasMonthSelect');
         if (monthSel) {
           monthSel.addEventListener('change', (e) => {
@@ -3084,17 +3652,50 @@
         return;
       }
 
+      if (state.adminTab === 'visitas') {
+        body.innerHTML = tabsHtml + alertBannerHtml + renderVisitasTabHtml();
+        return;
+      }
+
+      if (state.adminTab === 'categorias') {
+        body.innerHTML = tabsHtml + alertBannerHtml + renderCategoriasTabHtml();
+        bindCategoriasFormEvents();
+        return;
+      }
+
       // Pestaña Productos
       const editingProduct = state.editingId
         ? state.productos.find((p) => p.id === state.editingId)
         : null;
 
-      const catOptions = CATEGORIAS.map((cat) => `
+      const catList = state.categorias.map((c) => c.nombre);
+      if (editingProduct && editingProduct.categoria && !catList.includes(editingProduct.categoria)) {
+        catList.push(editingProduct.categoria);
+      }
+      const catOptions = catList.map((cat) => `
         <option value="${escapeHtml(cat)}" ${editingProduct && editingProduct.categoria === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>
       `).join('');
 
+      const porReponerHtml = renderPorReponerHtml(waitlistGroups);
+
       body.innerHTML = `
-        ${topBarHtml}
+        ${tabsHtml}
+        ${alertBannerHtml}
+
+        <div class="form-card">
+          <div class="switch-row">
+            <div>
+              <strong style="font-size:0.86rem;">Ocultar productos agotados en el catálogo público</strong>
+              <div style="font-size:0.74rem;color:var(--text-muted);">En el panel administrador siempre verás todos.</div>
+            </div>
+            <label class="switch">
+              <input id="toggleOcultarAgotados" type="checkbox" ${state.ocultarAgotados ? 'checked' : ''} />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        ${porReponerHtml}
 
         <div class="form-card">
           <div style="margin-bottom:10px;">
@@ -3132,8 +3733,8 @@
             </div>
 
             <div class="form-group" style="margin-top:12px;">
-              <label class="form-label" for="prodMaterial">Material (opcional)</label>
-              <input id="prodMaterial" class="form-control" type="text" placeholder="Ej: Oro laminado 18k, Rodio, Acero" value="${editingProduct && editingProduct.material ? escapeHtml(editingProduct.material) : ''}" />
+              <label class="form-label" for="prodMaterial">Material / Especificación (opcional)</label>
+              <input id="prodMaterial" class="form-control" type="text" placeholder="Ej: Acero inoxidable, cuero sintético, 100 ml, talla única..." value="${editingProduct && editingProduct.material ? escapeHtml(editingProduct.material) : ''}" />
             </div>
 
             <div class="form-group">
@@ -3183,13 +3784,31 @@
         <div id="adminListContainer" class="admin-list"></div>
       `;
 
-      bindAdminCommonEvents();
       renderAdminPhotosGrid();
+
+      document.getElementById('toggleOcultarAgotados').addEventListener('change', async (e) => {
+        const checked = e.target.checked;
+        const previous = state.ocultarAgotados;
+        state.ocultarAgotados = checked;
+        renderCatalog();
+
+        const { error } = await sb
+          .from('configuracion_tienda')
+          .upsert({ id: 1, ocultar_agotados: checked });
+
+        if (error) {
+          state.ocultarAgotados = previous;
+          e.target.checked = previous;
+          renderCatalog();
+          showToast('No se pudo guardar la configuración');
+        } else {
+          showToast(checked ? 'Agotados ocultos en el catálogo' : 'Agotados visibles en el catálogo');
+        }
+      });
 
       document.getElementById('prodFotosInput').addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
         if (files.length === 0) return;
-
         files.forEach((file) => {
           state.adminPhotos.push({
             kind: 'file',
@@ -3197,7 +3816,6 @@
             previewUrl: URL.createObjectURL(file)
           });
         });
-
         e.target.value = '';
         renderAdminPhotosGrid();
       });
@@ -3220,16 +3838,70 @@
       renderAdminList();
     }
 
-    function bindAdminCommonEvents() {
-      const lockBtn = document.getElementById('lockAdminBtn');
-      if (lockBtn) {
-        lockBtn.addEventListener('click', () => {
-          state.adminUnlocked = false;
-          sessionStorage.removeItem('ec_admin_unlocked');
-          resetAdminFormState();
-          renderAdminPanel();
-        });
-      }
+    function renderPorReponerHtml(waitlistGroups) {
+      if (waitlistGroups.length === 0) return '';
+
+      const cards = waitlistGroups.map((g) => {
+        const expanded = state.expandedWaitlistProds.has(g.producto_id);
+        const count = g.entries.length;
+        const latestLabel = formatShortDayCO(g.latestAt);
+
+        const entriesHtml = expanded ? `
+          <div class="waitlist-items">
+            ${g.entries.map((entry) => {
+              const waPhone = normalizeWhatsAppContact(entry.contacto);
+              return `
+                <div class="waitlist-entry">
+                  <div style="min-width:0;flex:1;">
+                    <div><strong>${escapeHtml(entry.cliente_nombre)}</strong> · ${escapeHtml(entry.contacto)}</div>
+                    <div style="font-size:0.71rem;color:var(--text-muted);">
+                      ${escapeHtml(formatDateCO(entry.created_at))} (${escapeHtml(getDaysAgoText(entry.created_at))})
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-sale-act btn-sale-wa"
+                    data-notify-wl-id="${entry.id}"
+                    style="white-space:nowrap;"
+                  >
+                    ${waPhone ? 'Avisar WhatsApp' : 'Avisar / Listo'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="waitlist-card">
+            <div class="waitlist-card-head">
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(g.producto_nombre)}</div>
+                <div style="font-size:0.75rem;color:var(--warn-text);font-weight:600;">
+                  ${count} ${count === 1 ? 'cliente esperando' : 'clientes esperando'} · último pedido el ${escapeHtml(latestLabel)}
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button type="button" class="btn-mini" data-toggle-wl-prod="${g.producto_id}">
+                  ${expanded ? 'Ocultar' : 'Ver detalle'}
+                </button>
+                <button type="button" class="btn-mini" data-edit-id="${g.producto_id}">Editar</button>
+              </div>
+            </div>
+            ${entriesHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div id="porReponerSection" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:0.94rem;">Por reponer (Solicitados)</strong>
+            <button type="button" class="btn-mini" id="refreshWaitlistBtn">Actualizar</button>
+          </div>
+          ${cards}
+        </div>
+      `;
     }
 
     function renderVentasTabHtml() {
@@ -3505,6 +4177,365 @@
       `;
     }
 
+    function renderVisitasTabHtml() {
+      if (state.visitasLoading && state.visitas.length === 0) {
+        return `<div class="state-box"><h3>Cargando analítica...</h3><p>Calculando visitas y popularidad.</p></div>`;
+      }
+
+      if (state.visitasError) {
+        return `
+          <div class="state-box">
+            <h3>No se pudieron cargar las visitas</h3>
+            <p>${escapeHtml(state.visitasError)}</p>
+            <button type="button" class="btn-outline" id="retryVisitasBtn">Reintentar</button>
+          </div>
+        `;
+      }
+
+      const todayKey = getColombiaDateKey();
+      const monthKey = todayKey.slice(0, 7);
+      const last7Keys = getLast7DaysKeys();
+
+      let visitasHoy = 0;
+      let visitas7d = 0;
+      let visitasMes = 0;
+      const uniqueVisitorsMes = new Set();
+
+      let vistasProductoMes = 0;
+      let agregadosCarritoMes = 0;
+      let pedidosWaMes = 0;
+
+      const topViewsMap = new Map();
+      const topCartMap = new Map();
+
+      state.visitas.forEach((v) => {
+        const dKey = getColombiaDateKey(v.created_at);
+        const inMonth = dKey.slice(0, 7) === monthKey;
+
+        if (v.tipo === 'vista_tienda') {
+          if (dKey === todayKey) visitasHoy += 1;
+          if (last7Keys.has(dKey)) visitas7d += 1;
+          if (inMonth) visitasMes += 1;
+        }
+
+        if (inMonth) {
+          if (v.visitor_id) uniqueVisitorsMes.add(v.visitor_id);
+
+          if (v.tipo === 'vista_producto') {
+            vistasProductoMes += 1;
+            const key = v.producto_id ? `id:${v.producto_id}` : `name:${v.producto_nombre}`;
+            if (!topViewsMap.has(key)) {
+              topViewsMap.set(key, {
+                nombre: v.producto_nombre || `Producto #${v.producto_id}`,
+                count: 0
+              });
+            }
+            topViewsMap.get(key).count += 1;
+          } else if (v.tipo === 'agregar_carrito') {
+            agregadosCarritoMes += 1;
+            const key = v.producto_id ? `id:${v.producto_id}` : `name:${v.producto_nombre}`;
+            if (!topCartMap.has(key)) {
+              topCartMap.set(key, {
+                nombre: v.producto_nombre || `Producto #${v.producto_id}`,
+                count: 0
+              });
+            }
+            topCartMap.get(key).count += 1;
+          } else if (v.tipo === 'clic_whatsapp') {
+            pedidosWaMes += 1;
+          }
+        }
+      });
+
+      const pctCart = vistasProductoMes > 0
+        ? ((agregadosCarritoMes / vistasProductoMes) * 100).toFixed(1) + '%'
+        : '0%';
+      const pctWaFromCart = agregadosCarritoMes > 0
+        ? ((pedidosWaMes / agregadosCarritoMes) * 100).toFixed(1) + '%'
+        : '0%';
+      const pctWaFromViews = vistasProductoMes > 0
+        ? ((pedidosWaMes / vistasProductoMes) * 100).toFixed(1) + '%'
+        : '0%';
+
+      const top5Views = Array.from(topViewsMap.values())
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+      const top5Cart = Array.from(topCartMap.values())
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+      const renderRankingRows = (list, unitLabel) => {
+        if (list.length === 0) {
+          return `<div style="font-size:0.8rem;color:var(--text-muted);padding:4px 0;">Aún no hay datos este mes.</div>`;
+        }
+        return list.map((item, idx) => `
+          <div class="rank-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="rank-num">${idx + 1}</span>
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">${escapeHtml(item.nombre)}</span>
+            </div>
+            <strong style="white-space:nowrap;">${item.count} ${unitLabel}</strong>
+          </div>
+        `).join('');
+      };
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <strong style="font-size:0.94rem;">Analítica de la tienda (Colombia)</strong>
+          <button type="button" class="btn-mini" id="refreshVisitasBtn">Actualizar</button>
+        </div>
+
+        <div class="sales-summary-grid">
+          <div class="summary-card">
+            <div class="summary-card-label">Visitas hoy</div>
+            <div class="summary-card-val">${visitasHoy}</div>
+            <div class="summary-card-sub">Aperturas de tienda</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Últimos 7 días</div>
+            <div class="summary-card-val">${visitas7d}</div>
+            <div class="summary-card-sub">Vistas de tienda</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Visitas este mes</div>
+            <div class="summary-card-val">${visitasMes}</div>
+            <div class="summary-card-sub">Mes en curso</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-card-label">Visitantes únicos</div>
+            <div class="summary-card-val receivable">${uniqueVisitorsMes.size}</div>
+            <div class="summary-card-sub">Personas este mes</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="method-breakdown-title">Embudo del mes (conversión)</div>
+          <div class="funnel-row">
+            <span>1. Vistas de producto</span>
+            <strong>${vistasProductoMes}</strong>
+          </div>
+          <div class="funnel-row">
+            <span>2. Agregados al carrito</span>
+            <strong>${agregadosCarritoMes} <span style="color:var(--gold-dark);font-size:0.75rem;">(${pctCart} de vistas)</span></strong>
+          </div>
+          <div class="funnel-row">
+            <span>3. Pedidos a WhatsApp</span>
+            <strong>${pedidosWaMes} <span style="color:var(--ok-text);font-size:0.75rem;">(${pctWaFromCart} de carrito · ${pctWaFromViews} global)</span></strong>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="method-breakdown-title">Top 5 productos más vistos (mes)</div>
+          ${renderRankingRows(top5Views, 'vistas')}
+        </div>
+
+        <div class="form-card">
+          <div class="method-breakdown-title">Top 5 más agregados al carrito (mes)</div>
+          ${renderRankingRows(top5Cart, 'veces')}
+        </div>
+      `;
+    }
+
+    function renderCategoriasTabHtml() {
+      const nextOrder = state.categorias.length + 1;
+      const rowsHtml = state.categorias.map((c) => {
+        const prodCount = state.productos.filter((p) => p.categoria === c.nombre).length;
+        return `
+          <div class="admin-row">
+            <div class="admin-meta">
+              <div class="admin-name">${escapeHtml(c.nombre)}</div>
+              <div class="admin-sub">Orden: ${Number(c.orden) || 0} · ${prodCount} ${prodCount === 1 ? 'producto' : 'productos'}</div>
+            </div>
+            <div class="admin-actions">
+              <button type="button" class="btn-mini" data-rename-cat-id="${c.id}">Renombrar</button>
+              <button type="button" class="btn-mini del" data-del-cat-id="${c.id}">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="form-card">
+          <strong style="font-size:0.94rem;display:block;margin-bottom:10px;">Nueva categoría</strong>
+          <form id="newCategoryForm">
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="newCatNombre">Nombre *</label>
+                <input id="newCatNombre" class="form-control" type="text" required placeholder="Ej: Anillos, Perfumes..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="newCatOrden">Orden</label>
+                <input id="newCatOrden" class="form-control" type="number" inputmode="numeric" value="${nextOrder}" />
+              </div>
+            </div>
+            <div id="catFormError" class="error-msg" style="margin-bottom:8px;"></div>
+            <button type="submit" id="saveCatBtn" class="btn-primary" style="margin-top:8px;">Agregar categoría</button>
+          </form>
+        </div>
+
+        <div style="margin:12px 0 8px;">
+          <strong style="font-size:0.94rem;">Categorías actuales (${state.categorias.length})</strong>
+        </div>
+
+        <div class="admin-list">
+          ${rowsHtml || '<div class="state-box" style="padding:20px;">No hay categorías registradas.</div>'}
+        </div>
+      `;
+    }
+
+    function bindCategoriasFormEvents() {
+      const form = document.getElementById('newCategoryForm');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('catFormError');
+        const btn = document.getElementById('saveCatBtn');
+        const nombre = document.getElementById('newCatNombre').value.trim();
+        const orden = Math.round(Number(document.getElementById('newCatOrden').value) || 0);
+
+        if (!nombre) {
+          errEl.textContent = 'Escribe el nombre de la categoría.';
+          errEl.classList.add('visible');
+          return;
+        }
+        if (state.categorias.some((c) => c.nombre.toLowerCase() === nombre.toLowerCase())) {
+          errEl.textContent = 'Ya existe una categoría con ese nombre.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        errEl.classList.remove('visible');
+        btn.disabled = true;
+        btn.textContent = 'Agregando...';
+
+        try {
+          const { error } = await sb
+            .from('categorias')
+            .insert([{ nombre, orden }]);
+
+          if (error) throw error;
+          showToast('Categoría creada');
+          await fetchCategorias();
+          renderAdminPanel();
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'Error al crear categoría: ' + (err.message || 'intenta de nuevo.');
+          errEl.classList.add('visible');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Agregar categoría';
+        }
+      });
+    }
+
+    function openRenameCategoryModal(catId) {
+      const cat = state.categorias.find((c) => c.id === catId);
+      if (!cat) return;
+
+      const oldName = cat.nombre;
+      document.getElementById('saleActionTitle').textContent = 'Renombrar categoría';
+      document.getElementById('saleActionBody').innerHTML = `
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-muted);">
+          Si cambias el nombre, todos los productos en <strong>${escapeHtml(oldName)}</strong> se actualizarán automáticamente.
+        </p>
+        <form id="renameCatForm">
+          <div class="form-group">
+            <label class="form-label" for="renameCatNombre">Nuevo nombre *</label>
+            <input id="renameCatNombre" class="form-control" type="text" required value="${escapeHtml(oldName)}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="renameCatOrden">Orden</label>
+            <input id="renameCatOrden" class="form-control" type="number" inputmode="numeric" value="${Number(cat.orden) || 0}" />
+          </div>
+          <div id="saleActionError" class="error-msg" style="margin-bottom:10px;"></div>
+          <button type="submit" id="saveRenameCatBtn" class="btn-primary">Guardar cambios</button>
+        </form>
+      `;
+
+      document.getElementById('saleActionModal').classList.add('open');
+
+      document.getElementById('renameCatForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('saleActionError');
+        const btn = document.getElementById('saveRenameCatBtn');
+        const newName = document.getElementById('renameCatNombre').value.trim();
+        const newOrden = Math.round(Number(document.getElementById('renameCatOrden').value) || 0);
+
+        if (!newName) {
+          errEl.textContent = 'El nombre no puede quedar vacío.';
+          errEl.classList.add('visible');
+          return;
+        }
+        if (state.categorias.some((c) => c.id !== catId && c.nombre.toLowerCase() === newName.toLowerCase())) {
+          errEl.textContent = 'Ya existe otra categoría con ese nombre.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        errEl.classList.remove('visible');
+        btn.disabled = true;
+        btn.textContent = 'Actualizando...';
+
+        try {
+          const { error: catErr } = await sb
+            .from('categorias')
+            .update({ nombre: newName, orden: newOrden })
+            .eq('id', catId);
+
+          if (catErr) throw catErr;
+
+          if (newName !== oldName) {
+            const { error: prodErr } = await sb
+              .from('productos')
+              .update({ categoria: newName })
+              .eq('categoria', oldName);
+            if (prodErr) throw prodErr;
+          }
+
+          document.getElementById('saleActionModal').classList.remove('open');
+          showToast('Categoría actualizada');
+          await Promise.all([fetchCategorias(), fetchProductos()]);
+          renderAdminPanel();
+        } catch (err) {
+          console.error(err);
+          errEl.textContent = 'Error al renombrar: ' + (err.message || 'intenta de nuevo.');
+          errEl.classList.add('visible');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Guardar cambios';
+        }
+      });
+    }
+
+    async function deleteCategory(catId) {
+      const cat = state.categorias.find((c) => c.id === catId);
+      if (!cat) return;
+
+      const assignedCount = state.productos.filter((p) => p.categoria === cat.nombre).length;
+      if (assignedCount > 0) {
+        alert(`No puedes eliminar "${cat.nombre}" porque tiene ${assignedCount} ${assignedCount === 1 ? 'producto asignado' : 'productos asignados'}. Cámbiales la categoría primero.`);
+        return;
+      }
+
+      if (!confirm(`¿Seguro que deseas eliminar la categoría "${cat.nombre}"?`)) return;
+
+      const { error } = await sb
+        .from('categorias')
+        .delete()
+        .eq('id', catId);
+
+      if (error) {
+        showToast('No se pudo eliminar la categoría');
+        return;
+      }
+
+      showToast('Categoría eliminada');
+      await fetchCategorias();
+      renderAdminPanel();
+    }
+
     function resetAdminFormState() {
       state.adminPhotos.forEach((entry) => {
         if (entry.kind === 'file' && entry.previewUrl) {
@@ -3530,12 +4561,26 @@
         return;
       }
 
+      const pendingByProduct = new Map();
+      state.listaEspera.forEach((row) => {
+        if (row.notificado) return;
+        if (!pendingByProduct.has(row.producto_id)) {
+          pendingByProduct.set(row.producto_id, { count: 0, latestAt: row.created_at || '' });
+        }
+        const info = pendingByProduct.get(row.producto_id);
+        info.count += 1;
+        if (row.created_at && row.created_at > info.latestAt) {
+          info.latestAt = row.created_at;
+        }
+      });
+
       listEl.innerHTML = filtered.map((p) => {
         const disp = p.disponible !== false;
         const stock = getProductStock(p);
         const costo = getProductCost(p);
         const imgs = getProductImages(p);
         const coverImg = imgs[0] || '';
+        const wlInfo = pendingByProduct.get(p.id);
 
         let stockTag = '';
         if (stock <= 0) {
@@ -3544,26 +4589,32 @@
           stockTag = '<span class="stock-tag low">Stock bajo</span>';
         }
 
+        const waitlistTag = wlInfo
+          ? `<span class="stock-tag wait" data-jump-wl-prod="${p.id}">${wlInfo.count} ${wlInfo.count === 1 ? 'cliente esperando' : 'clientes esperando'} · últ. ${escapeHtml(formatShortDayCO(wlInfo.latestAt))}</span>`
+          : '';
+
         return `
           <div class="admin-row">
-            <div class="admin-thumb">
-              ${coverImg
-                ? `<img src="${escapeHtml(coverImg)}" alt="" />`
-                : placeholderSVG(20)
-              }
-            </div>
-            <div class="admin-meta">
-              <div class="admin-name">${escapeHtml(p.nombre)}</div>
-              <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)} · Costo: ${formatCOP(costo)} · Stock: <strong>${stock}</strong>${imgs.length > 1 ? ` · ${imgs.length} fotos` : ''}</div>
-              ${stockTag}
-            </div>
-            <div class="admin-actions">
-              <label class="switch" title="${disp ? 'Disponible' : 'No disponible'}">
-                <input type="checkbox" data-toggle-id="${p.id}" ${disp ? 'checked' : ''} />
-                <span class="slider"></span>
-              </label>
-              <button type="button" class="btn-mini" data-edit-id="${p.id}">Editar</button>
-              <button type="button" class="btn-mini del" data-del-id="${p.id}">Borrar</button>
+            <div class="admin-row-top">
+              <div class="admin-thumb">
+                ${coverImg
+                  ? `<img src="${escapeHtml(coverImg)}" alt="" />`
+                  : placeholderSVG(20)
+                }
+              </div>
+              <div class="admin-meta">
+                <div class="admin-name">${escapeHtml(p.nombre)}</div>
+                <div class="admin-sub">${escapeHtml(p.categoria)} · ${formatCOP(p.precio)} · Costo: ${formatCOP(costo)} · Stock: <strong>${stock}</strong>${imgs.length > 1 ? ` · ${imgs.length} fotos` : ''}</div>
+                <div>${stockTag}${waitlistTag}</div>
+              </div>
+              <div class="admin-actions">
+                <label class="switch" title="${disp ? 'Disponible' : 'No disponible'}">
+                  <input type="checkbox" data-toggle-id="${p.id}" ${disp ? 'checked' : ''} />
+                  <span class="slider"></span>
+                </label>
+                <button type="button" class="btn-mini" data-edit-id="${p.id}">Editar</button>
+                <button type="button" class="btn-mini del" data-del-id="${p.id}">Borrar</button>
+              </div>
             </div>
           </div>
         `;
@@ -3594,6 +4645,12 @@
         errEl.classList.add('visible');
         return;
       }
+
+      const prevProduct = state.editingId
+        ? state.productos.find((p) => p.id === state.editingId)
+        : null;
+      const wasUnavailable = prevProduct ? !isProductAvailable(prevProduct) : false;
+      const editedId = state.editingId;
 
       errEl.classList.remove('visible');
       state.savingProduct = true;
@@ -3646,19 +4703,17 @@
           disponible
         };
 
-        if (state.editingId) {
+        if (editedId) {
           const { error } = await sb
             .from('productos')
             .update(payload)
-            .eq('id', state.editingId);
+            .eq('id', editedId);
           if (error) throw error;
 
-          // Borrar del Storage las fotos guardadas que fueron quitadas
           const toDelete = state.removedSavedUrls.filter((u) => !finalUrls.includes(u));
           if (toDelete.length > 0) {
             await deleteStorageUrls(toDelete);
           }
-
           showToast('Producto actualizado');
         } else {
           const { error } = await sb
@@ -3669,8 +4724,22 @@
         }
 
         resetAdminFormState();
-        await fetchProductos();
+        await Promise.all([fetchProductos(), fetchListaEspera()]);
         renderAdminPanel();
+
+        // Si pasó de agotado/no disponible a disponible con stock > 0, revisar lista de espera
+        if (editedId && wasUnavailable && stock > 0 && disponible === true) {
+          const { data: waiting, error: wlErr } = await sb
+            .from('lista_espera')
+            .select('*')
+            .eq('producto_id', editedId)
+            .eq('notificado', false)
+            .order('created_at', { ascending: true });
+
+          if (!wlErr && Array.isArray(waiting) && waiting.length > 0) {
+            openRestockNotifyModal(nombre, waiting);
+          }
+        }
       } catch (err) {
         console.error(err);
         errEl.textContent = 'Error al guardar: ' + (err.message || 'verifica permisos o conexión.');
@@ -3731,7 +4800,7 @@
         resetAdminFormState();
       }
       showToast('Producto eliminado');
-      await fetchProductos();
+      await Promise.all([fetchProductos(), fetchListaEspera()]);
       renderAdminPanel();
     }
 
@@ -3924,9 +4993,7 @@
         const nuevoAbonado = Math.min(total, abonadoActual + monto);
         const quedaPagado = nuevoAbonado >= total;
 
-        const updatePayload = {
-          abonado: nuevoAbonado
-        };
+        const updatePayload = { abonado: nuevoAbonado };
         if (quedaPagado) {
           updatePayload.estado = 'Pagado';
           updatePayload.pagado_en = new Date().toISOString();
@@ -4123,11 +5190,17 @@
         renderCatalog();
       });
 
-      // Clicks en tarjetas de catálogo (agregar y detalle)
+      // Clicks en tarjetas de catálogo (agregar, lista de espera y detalle)
       document.getElementById('catalogContainer').addEventListener('click', (e) => {
         const addBtn = e.target.closest('[data-add-id]');
         if (addBtn) {
           addToCart(Number(addBtn.dataset.addId));
+          return;
+        }
+
+        const wlBtn = e.target.closest('[data-waitlist-id]');
+        if (wlBtn) {
+          openWaitlistModal(Number(wlBtn.dataset.waitlistId));
           return;
         }
 
@@ -4138,6 +5211,9 @@
       });
 
       document.getElementById('closeDetailBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('closeWaitlistBtn').addEventListener('click', () => {
+        document.getElementById('waitlistModal').classList.remove('open');
+      });
 
       // Carrito
       document.getElementById('topCartBtn').addEventListener('click', openCartModal);
@@ -4189,15 +5265,77 @@
         document.getElementById('saleActionModal').classList.remove('open');
       });
 
+      document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+        await sb.auth.signOut();
+        state.adminSession = null;
+        resetAdminFormState();
+        renderAdminPanel();
+        showToast('Sesión cerrada');
+      });
+
+      document.getElementById('saleActionBody').addEventListener('click', (e) => {
+        const notifyBtn = e.target.closest('[data-notify-wl-id]');
+        if (notifyBtn) {
+          notifyWaitlistEntry(Number(notifyBtn.dataset.notifyWlId), true);
+        }
+      });
+
       document.getElementById('adminBody').addEventListener('click', (e) => {
         const tabBtn = e.target.closest('[data-admin-tab]');
         if (tabBtn) {
           state.adminTab = tabBtn.dataset.adminTab;
           if (state.adminTab === 'ventas') {
             fetchVentas();
+          } else if (state.adminTab === 'visitas') {
+            fetchVisitas();
           } else {
             renderAdminPanel();
           }
+          return;
+        }
+
+        if (e.target.closest('#jumpToWaitlistBtn')) {
+          state.adminTab = 'productos';
+          renderAdminPanel();
+          setTimeout(() => {
+            const sec = document.getElementById('porReponerSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+          return;
+        }
+
+        const jumpWl = e.target.closest('[data-jump-wl-prod]');
+        if (jumpWl) {
+          const pid = Number(jumpWl.dataset.jumpWlProd);
+          state.expandedWaitlistProds.add(pid);
+          renderAdminPanel();
+          setTimeout(() => {
+            const sec = document.getElementById('porReponerSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+          return;
+        }
+
+        const toggleWlBtn = e.target.closest('[data-toggle-wl-prod]');
+        if (toggleWlBtn) {
+          const pid = Number(toggleWlBtn.dataset.toggleWlProd);
+          if (state.expandedWaitlistProds.has(pid)) {
+            state.expandedWaitlistProds.delete(pid);
+          } else {
+            state.expandedWaitlistProds.add(pid);
+          }
+          renderAdminPanel();
+          return;
+        }
+
+        const notifyWlBtn = e.target.closest('[data-notify-wl-id]');
+        if (notifyWlBtn) {
+          notifyWaitlistEntry(Number(notifyWlBtn.dataset.notifyWlId), true);
+          return;
+        }
+
+        if (e.target.closest('#refreshWaitlistBtn')) {
+          fetchListaEspera();
           return;
         }
 
@@ -4229,6 +5367,11 @@
 
         if (e.target.closest('#refreshVentasBtn') || e.target.closest('#retryVentasBtn')) {
           fetchVentas();
+          return;
+        }
+
+        if (e.target.closest('#refreshVisitasBtn') || e.target.closest('#retryVisitasBtn')) {
+          fetchVisitas();
           return;
         }
 
@@ -4269,6 +5412,18 @@
           return;
         }
 
+        const renameCatBtn = e.target.closest('[data-rename-cat-id]');
+        if (renameCatBtn) {
+          openRenameCategoryModal(Number(renameCatBtn.dataset.renameCatId));
+          return;
+        }
+
+        const delCatBtn = e.target.closest('[data-del-cat-id]');
+        if (delCatBtn) {
+          deleteCategory(Number(delCatBtn.dataset.delCatId));
+          return;
+        }
+
         const editBtn = e.target.closest('[data-edit-id]');
         if (editBtn) {
           const id = Number(editBtn.dataset.editId);
@@ -4276,6 +5431,7 @@
           if (prod) {
             resetAdminFormState();
             state.editingId = id;
+            state.adminTab = 'productos';
             state.adminPhotos = getProductImages(prod).map((url) => ({ kind: 'url', url }));
             renderAdminPanel();
             document.getElementById('adminBody').scrollTo({ top: 0, behavior: 'smooth' });
@@ -4356,12 +5512,38 @@
       });
     }
 
-    // Arranque
-    generateAppleTouchIcon();
-    renderCategoryBar();
-    updateCartUI();
-    initEvents();
-    fetchProductos();
+    // Arranque seguro esperando sesión de Auth antes de registrar visita
+    async function bootstrap() {
+      generateAppleTouchIcon();
+      renderCategoryBar();
+      updateCartUI();
+      initEvents();
+
+      const { data: sessionData } = await sb.auth.getSession();
+      state.adminSession = sessionData && sessionData.session ? sessionData.session : null;
+
+      sb.auth.onAuthStateChange((_event, session) => {
+        state.adminSession = session || null;
+        if (document.getElementById('adminModal').classList.contains('open')) {
+          renderAdminPanel();
+        }
+      });
+
+      // Registrar vista de tienda una sola vez por pestaña (solo si no es admin)
+      trackVisit('vista_tienda', null);
+
+      await Promise.all([
+        fetchTiendaConfig(),
+        fetchCategorias(),
+        fetchProductos()
+      ]);
+
+      if (state.adminSession) {
+        fetchListaEspera();
+      }
+    }
+
+    bootstrap();
   </script>
 </body>
 </html>

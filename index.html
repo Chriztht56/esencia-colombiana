@@ -1,34 +1,3 @@
-
-Actualiza mi index.html actual de "Esencia Colombiana" (manteniendo Supabase URL https://rxbgxpmbvqbimmokbcyg.supabase.co, mi llave pública actual, WhatsApp +573114819919, galería de varias fotos comprimidas en fotos-catalogo, stock numérico, costo, métodos de pago sin exponer números bancarios, estados "Pendiente", "Por cobrar", "Pagado" y "Cancelado", "Abonos retenidos", recordatorios por WhatsApp y selector de mes) aplicando estos 5 cambios:
-Seguridad real con Supabase Auth (eliminar PIN fijo):
-Elimina por completo el PIN hardcodeado (2026).
-Al abrir el acceso oculto de administrador (5 toques en el título o candado del pie), si no hay sesión activa de Supabase Auth, muestra un formulario limpio de inicio de sesión con Correo electrónico y Contraseña usando supabase.auth.signInWithPassword({ email, password }).
-Incluye un botón "Cerrar sesión" (supabase.auth.signOut()) dentro del Panel Administrador y mantén la sesión persistida automáticamente entre recargas.
-Ocultar / mostrar productos agotados desde el Panel Administrador:
-Lee ocultar_agotados desde public.configuracion_tienda (id = 1).
-En la pestaña "Productos" del Panel Administrador agrega un interruptor visible "Ocultar productos agotados en el catálogo público" que actualice public.configuracion_tienda.
-Cuando ocultar_agotados sea true, oculta en la vista pública los productos con disponible === false o stock <= 0. En el Panel Administrador siempre se muestran todos.
-Lista de espera y alerta de prioridad de reposición en productos agotados (public.lista_espera):
-Cuando un producto agotado sea visible en el catálogo (o en su modal de detalle), muestra el botón "Avísame cuando vuelva".
-Al tocarlo, abre un modal corto donde el cliente escribe su nombre y su WhatsApp (10 dígitos en Colombia) o correo, e inserta en public.lista_espera (producto_id, producto_nombre, cliente_nombre, contacto, notificado: false).
-En el Panel Administrador (al abrirlo, en un aviso destacado arriba y junto a cada producto agotado en la pestaña "Productos"), muestra claramente cuántas personas solicitaron cada producto agotado (ej. "3 clientes esperando · último pedido el 15 dic"), con opción de desplegar o ver el detalle de cada solicitud: nombre del cliente (cliente_nombre), contacto (contacto) y fecha/hora exacta (created_at en zona horaria America/Bogota, indicando también hace cuántos días lo pidió para priorizar qué conseguir primero).
-Incluye una sección "Por reponer (Solicitados)" ordenada de mayor cantidad de clientes en espera a menor (y por solicitud más reciente en caso de empate).
-Cuando edites un producto que estaba en stock <= 0 (o disponible = false) y lo guardes con stock > 0 y disponible = true, consulta automáticamente public.lista_espera para ese producto_id con notificado = false. Si hay personas esperando, abre de inmediato una ventana con la lista y un botón "Avisar por WhatsApp" por cada cliente (normalizando teléfonos de 10 dígitos con prefijo 57 para https://wa.me/..., con mensaje listo avisando que ya volvió el producto y el enlace de la tienda) que además actualiza notificado = true. Permite también usar ese botón desde la lista de espera en cualquier momento.
-Analítica de visitas y popularidad (public.visitas):
-Genera un visitor_id anónimo guardado en localStorage y registra una sola vista_tienda por pestaña (sessionStorage) al cargar la app (sin contar cuando el administrador tiene sesión abierta).
-Registra también vista_producto (al abrir el modal de detalle), agregar_carrito (al sumar al carrito) y clic_whatsapp (al enviar pedido por WhatsApp) guardando producto_id y producto_nombre cuando aplique.
-Agrega una pestaña "Visitas" en el Panel Administrador (calculando rangos en zona horaria America/Bogota) con tarjetas para: Visitas hoy, Visitas últimos 7 días, Visitas este mes y Visitantes únicos del mes; más el embudo del mes (Vistas de producto -> Agregados al carrito -> Pedidos a WhatsApp con % de conversión) y dos rankings: Top 5 productos más vistos y Top 5 más agregados al carrito.
-Categorías dinámicas y ficha adaptable a cualquier tipo de producto:
-Carga las categorías dinámicamente desde public.categorias ordenadas por orden y nombre (mostrando "Todas" primero en el filtro público).
-Agrega una sección o pestaña "Categorías" dentro del Panel Administrador para crear categorías nuevas, renombrarlas (actualizando también los productos que usen ese nombre) y eliminarlas (avisando o impidiendo borrar si aún tiene productos asignados).
-En el formulario de producto y en el detalle público cambia la etiqueta "Material" por "Material / Especificación (opcional)" con texto de ayuda neutro (ej. "Acero inoxidable, cuero sintético, 100 ml, talla única...") para que sirva tanto para joyería como para cualquier otro artículo.
-Entrega el index.html completo actualizado sin omitir partes.
-9:33 PM
-Aquí tienes el **`index.html`** completo y actualizado con **Supabase Auth** (sin PIN fijo), interruptor para **ocultar agotados**, **lista de espera con alertas de reposición y aviso por WhatsApp**, pestaña de **analítica de visitas y embudo**, y gestión de **categorías dinámicas** con ficha adaptable.
-
-### `index.html`
-
-```html
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
